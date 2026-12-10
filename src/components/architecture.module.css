@@ -1,39 +1,73 @@
 .map {
+  --evidence-ink: var(--olive);
+  padding: 24px 0;
   border-block: 1px solid var(--line);
-  padding: 25px 0 0;
 }
 .brainRow {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 40px;
+  gap: 12px;
 }
 .brainRow > span {
   display: flex;
-  gap: 24px;
   align-items: center;
+  gap: 8px;
+}
+.brainRow > span:first-child {
+  justify-self: end;
 }
 .brainRow b {
-  font-size: 25px;
   font-weight: 400;
 }
 .brain {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font: var(--heading-weight) 28px var(--sans);
+  gap: 5px;
+  padding: 2px 12px;
 }
-.brainLinks,
-.contractLinks {
-  display: flex;
-  justify-content: center;
-  gap: 70px;
-  padding: 18px 0;
+.exchange {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   color: var(--blue);
+  font-size: 14px;
 }
-.brainLinks i,
-.contractLinks i {
-  font: italic var(--heading-weight) 25px var(--sans);
+.exchange > span {
+  position: relative;
+  align-content: center;
+  min-height: 52px;
+  padding-block: 4px;
+}
+.down {
+  text-align: right;
+  padding-right: 10px;
+  border-right: 1.5px solid currentColor;
+}
+.up {
+  padding-left: 10px;
+  border-left: 1.5px solid currentColor;
+}
+.down::after,
+.up::before {
+  position: absolute;
+  content: "";
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+}
+.down::after {
+  right: -4.75px;
+  bottom: 0;
+  border-top: 7px solid currentColor;
+}
+.up::before {
+  left: -4.75px;
+  top: 0;
+  border-bottom: 7px solid currentColor;
+}
+.harness + .exchange {
+  color: var(--rust);
 }
 .harness {
   position: relative;
@@ -68,11 +102,6 @@
   font-size: 12px;
   background: var(--surface);
   color: var(--rust);
-}
-.contextExchange {
-  padding: 12px;
-  text-align: center;
-  color: var(--blue);
 }
 .controlGraph {
   position: relative;
@@ -139,125 +168,486 @@
 .module[data-module="recover"] {
   border-color: var(--rust);
 }
+.stateBand {
+  margin: 30px 0 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(80px, 12%, 140px) minmax(0, 1fr);
+  align-items: start;
+}
 .liveState {
   position: relative;
-  margin-top: 50px;
-  padding: 13px;
-  border-top: 1px dashed var(--blue);
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  border: 1px solid var(--blue);
   background: color-mix(in srgb, var(--blue) 8%, var(--surface));
   text-align: center;
-  display: flex;
-  justify-content: space-around;
-  gap: 15px;
-  font-size: 17px;
 }
-.contractLinks {
-  padding: 20px 0;
-  color: var(--rust);
+.modules {
+  position: relative;
+}
+/* Connect the modules to the same live-state rail. */
+.modules::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 13px);
+  left: 10.625%;
+  right: 10.625%;
+  border-bottom: 1px dashed var(--blue);
+}
+.module::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1px);
+  height: 13px;
+  border-left: 1px dashed var(--blue);
+}
+.liveState::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 17px;
+  border-left: 1px dashed var(--blue);
 }
 .specialists {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  max-width: 800px;
-  margin: 0 auto 28px;
-  gap: 25px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 12px 4px;
+  border: 1px solid var(--rust);
+  background: var(--surface);
 }
-.specialists > div {
+.specialistLabel {
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.specialists > button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.specialists > button + button {
+  border-left: 1px solid var(--line);
+}
+.brain > strong,
+.memory summary > strong,
+.specialists > button strong {
+  font: 700 clamp(17px, 2.5vw, 20px) / 1.25 var(--sans);
+}
+.specialists > button {
+  position: relative;
+  padding: 8px 2px 16px;
+}
+.specialists > button::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--rust);
+  border-bottom: 1.5px solid var(--rust);
+  transform: rotate(45deg);
+}
+.specialists > button[aria-expanded="true"] {
+  background: var(--tint);
+}
+.specialists > button[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+}
+.capabilities {
+  grid-column: 1 / -1;
+  padding: clamp(16px, 2.6vw, 32px);
+  border-top: 1px solid var(--line);
+}
+.panelLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(22px, 3vw, 48px);
+  align-items: start;
+}
+.catalog {
+  container-type: inline-size;
+  min-width: 0;
+  display: grid;
+  gap: 26px;
+}
+.callDiagram {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  padding: 12px clamp(10px, 2vw, 20px);
+  background: var(--paper);
+  border-block: 1px solid var(--line);
 }
-.specialists strong {
-  font-weight: 500;
-  font-size: 18px;
+.origin {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.2;
 }
-.specialists > div > span {
-  font-size: 28px;
+.origin :global(.agent-glyph) {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+.origin::after {
+  content: "";
+  width: 15px;
+  height: 1px;
+  background: var(--muted);
+  margin-left: 1px;
+}
+.routes {
+  display: grid;
+  justify-items: start;
+}
+.routes button {
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding: 0 2px 0 26px;
+  height: 34px;
+  color: var(--blue);
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.2;
+}
+.routes button:last-child {
+  color: var(--rust);
+}
+.routes button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 50%;
+  border-left: 1px solid var(--muted);
+}
+.routes button:first-child::before {
+  bottom: 0;
+  border-top: 1px solid currentColor;
+}
+.routes button:last-child::before {
+  top: 0;
+  border-bottom: 1px solid currentColor;
+}
+.routes button::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.routes button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.panelHeading {
+  font: 650 clamp(21px, 2vw, 26px)/1.2 var(--sans);
+  letter-spacing: -0.025em;
+}
+.skillList,
+.toolList,
+.callPath {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.skillList {
+  margin-top: 12px;
+  border-top: 2px solid var(--blue);
+}
+.skillCard {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.skillIntro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.skillArt {
+  color: var(--ink);
+  flex: 0 0 76px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.skillIntro h4,
+.example h4 {
+  font: 650 17px/1.2 var(--sans);
+  margin: 0;
+}
+.skillIntro p {
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.skillUses {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 10px;
+}
+.relation {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--blue);
 }
+.relation span {
+  margin-left: 2px;
+}
+.toolList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+}
+.toolLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.toolLabel svg,
+.toolLabel img {
+  flex-shrink: 0;
+}
+.toolLabel svg {
+  color: var(--rust);
+}
+.toolList li {
+  display: flex;
+}
+.directNote {
+  margin: 7px 0 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.toolGroups {
+  margin: 0;
+  border-top: 2px solid var(--rust);
+}
+.toolGroups > div {
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.toolGroups dt {
+  font-size: 14px;
+  font-weight: 600;
+}
+.toolGroups dd {
+  margin: 6px 0 0;
+}
+.examples {
+  min-width: 0;
+  padding-left: clamp(16px, 2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+.example {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.example:first-of-type {
+  border-top: 2px solid var(--ink);
+}
+.example + .example {
+  margin-top: 22px;
+}
+.callPath {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+  margin: 5px 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.example figure {
+  margin: 0;
+}
+.exampleImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: contain;
+  background: var(--paper);
+}
+.example figcaption {
+  margin-top: 9px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.projectLink {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+}
+.projectLink:hover {
+  color: var(--rust);
+}
+.logoPlate {
+  background: #fff;
+  padding: 2px;
+  border-radius: 2px;
+  box-sizing: content-box;
+}
+.darkPlate {
+  background: #222;
+  padding: 3px;
+  box-sizing: content-box;
+}
+@container (min-width: 526px) {
+  .skillList:has(> li + li) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+  }
+  .skillList:has(> li + li) .skillIntro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .skillList:has(> li + li) .skillArt {
+    flex: none;
+    width: 76px;
+  }
+  .skillList:has(> li + li) .skillUses {
+    display: grid;
+    gap: 5px;
+  }
+}
+@media (max-width: 800px) {
+  .panelLayout {
+    grid-template-columns: 1fr;
+  }
+  .examples {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 540px) {
+  .callDiagram {
+    padding-inline: 6px;
+  }
+  .origin {
+    gap: 3px;
+  }
+  .callDiagram .origin :global(.agent-glyph) {
+    width: 29px;
+    height: 29px;
+  }
+  .origin::after {
+    width: 9px;
+  }
+  .routes button {
+    font-size: 14px;
+  }
+  .skillArt {
+    flex-basis: 58px;
+  }
+  .skillIntro {
+    gap: 10px;
+  }
+  .skillUses {
+    display: grid;
+    gap: 5px;
+  }
+}
+.projection {
+  position: relative;
+  align-content: end;
+  height: 1px;
+  background: var(--blue);
+  color: var(--blue);
+  margin-top: 24px;
+}
+.projection span {
+  display: block;
+  position: absolute;
+  bottom: 4px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.projection i {
+  position: absolute;
+  right: 0;
+  top: -3.5px;
+  border-block: 4px solid transparent;
+  border-left: 7px solid currentColor;
+}
 .memory {
-  border-top: 1px dashed var(--blue);
+  border: 1px solid var(--blue);
+  background: var(--surface);
 }
 .memory summary {
-  list-style: none;
   display: flex;
+  min-height: 48px;
   align-items: center;
-  gap: 15px;
+  gap: 7px;
+  padding: 4px 10px;
+  list-style: none;
   cursor: pointer;
-  padding: 12px 20px;
 }
 .memory summary::-webkit-details-marker,
 .boundaries summary::-webkit-details-marker {
   display: none;
 }
 .memory summary :global(.agent-glyph) {
-  width: 40px;
-  height: 40px;
-}
-.memory summary strong {
-  font-size: 18px;
-  font-weight: 500;
-}
-.memory summary > span {
-  color: var(--muted);
+  width: 33px;
+  height: 33px;
 }
 .memory summary b {
   margin-left: auto;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 400;
 }
 .memory[open] summary b {
   transform: rotate(45deg);
 }
 .memoryFlow {
-  max-width: 680px;
-  margin: 10px auto 30px;
-  padding-inline: 20px;
+  padding: 4px 9px 10px;
 }
-.memoryFlow > div:not(.memoryExchange):not(.contextExchange) {
-  padding: 20px;
+.memoryNode {
+  padding: 10px;
   border: 1px solid var(--line);
+  background: var(--paper);
 }
-.memoryFlow p {
-  margin-top: 8px;
+.memoryNode p {
+  margin-top: 5px;
   color: var(--muted);
-}
-.memoryFlow strong {
-  font-size: 20px;
-  font-weight: 400;
-}
-.memoryArrow {
-  display: block;
-  padding: 16px;
-  text-align: center;
-  color: var(--blue);
-}
-.workingMemory {
-  background: color-mix(in srgb, var(--blue) 8%, var(--surface));
-}
-.workingMemory > div {
-  border: 1px dashed var(--blue);
-  margin-top: 20px;
-  padding: 12px;
-}
-.memoryExchange {
-  display: flex;
-  justify-content: space-around;
-  gap: 20px;
-  padding: 18px 0;
-  color: var(--blue);
+  font-size: 13px;
+  line-height: 1.5;
 }
 .memoryStores {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  margin-top: 4px;
+  font-size: 13px;
 }
-.memoryStores > span {
-  padding: 7px;
-  background: var(--tint);
-  text-align: center;
+.memoryFlow .exchange {
+  font-size: 12px;
+  line-height: 1.3;
+  gap: 10px;
 }
 .explorer {
   --evidence-ink: color-mix(in srgb, var(--olive) 80%, var(--ink));
@@ -496,7 +886,7 @@
   .module {
     font-size: 15px;
   }
-  .specialists > div {
+  .specialists > button {
     gap: 6px;
   }
 }
@@ -528,11 +918,8 @@
   .explorerHeading {
     align-items: flex-start;
   }
-  .specialists > div {
+  .specialists > button {
     flex-direction: column;
-  }
-  .specialists > div > span {
-    display: none;
   }
   .brainRow {
     gap: 22px;
@@ -547,26 +934,16 @@
     font-size: 13px;
   }
   .brainRow > span {
-    flex-direction: column;
-    gap: 0;
+    gap: 4px;
     text-align: center;
   }
-  .brainRow > span:last-child {
-    flex-direction: column-reverse;
-  }
+
   .brain {
-    font-size: 24px;
     gap: 3px;
   }
   .brain :global(.agent-glyph) {
     width: 45px;
     height: 45px;
-  }
-  .brainLinks,
-  .contractLinks {
-    gap: 25px;
-    font-size: 13px;
-    align-items: center;
   }
   .harness {
     position: relative;
@@ -614,40 +991,65 @@
     grid-column: 1;
     grid-row: 2;
   }
+  .stateBand {
+    grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr);
+    margin-top: 30px;
+  }
   .liveState {
-    margin-top: 50px;
-    font-size: 15px;
-    padding: 10px 4px;
-    gap: 6px;
+    padding: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .modules::before {
+    left: 20.5%;
+    right: 20.5%;
+  }
+  .module:nth-child(-n + 2)::after {
+    display: none;
+  }
+  .stateBand:has(.memory[open]) {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+  .stateBand:has(.memory[open]) .projection {
+    justify-self: center;
+    width: 1px;
+    height: 36px;
+    margin: 0;
+  }
+  .stateBand:has(.memory[open]) .projection span {
+    width: max-content;
+    top: 9px;
+    left: 8px;
+  }
+  .stateBand:has(.memory[open]) .projection i {
+    inset: auto auto 0 -3.5px;
+    border-inline: 4px solid transparent;
+    border-top: 7px solid currentColor;
+    border-bottom: 0;
+  }
+  .stateBand:has(.memory[open]) .liveState::before {
+    left: 25%;
   }
   .specialists {
     gap: 10px;
-    margin-bottom: 20px;
-  }
-  .specialists strong {
-    font-size: 15px;
   }
   .specialists :global(.agent-glyph) {
     width: 50px;
     height: 50px;
   }
   .memory summary {
-    padding-inline: 0;
-    gap: 9px;
+    gap: 4px;
+    padding: 4px;
+    min-height: 50px;
+    justify-content: center;
   }
-  .memory summary > span {
-    font-size: 13px;
+  .memory summary :global(.agent-glyph) {
+    width: 22px;
+    height: 22px;
   }
-  .memoryFlow {
-    padding: 0;
-  }
-  .memoryExchange {
-    flex-direction: column;
-    gap: 8px;
-    padding-left: 15px;
-  }
-  .memoryStores {
-    grid-template-columns: 1fr 1fr;
+  .memory summary b {
+    margin-left: 0;
   }
   .explorer {
     margin-top: 45px;

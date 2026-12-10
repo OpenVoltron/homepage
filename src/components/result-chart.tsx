@@ -16,15 +16,17 @@ export function ResultChart({
   rows,
   title,
   percentage = false,
+  overview = false,
 }: {
   rows: ChartRow[];
   title: string;
   percentage?: boolean;
+  overview?: boolean;
 }) {
   const format = (value: number) =>
     percentage ? `${(value * 100).toFixed(1)}%` : value.toFixed(3);
   return (
-    <Reveal className="result-chart">
+    <Reveal className={overview ? "result-chart overview-chart" : "result-chart"}>
       <div className="chart-heading">
         <h3>{title}</h3>
         <span>95% confidence intervals</span>
@@ -50,9 +52,11 @@ export function ResultChart({
           >
             <div className="bar-label">
               {methods[row.method].label}
-              <span>
-                {row.successes !== undefined ? `${row.successes}/${row.n}` : `n = ${row.n}`}
-              </span>
+              {!overview && (
+                <span>
+                  {row.successes !== undefined ? `${row.successes}/${row.n}` : `n = ${row.n}`}
+                </span>
+              )}
             </div>
             <div className="bar-track">
               <div className="bar-fill" style={{ width: `${row.value * 100}%` }} />
@@ -64,7 +68,14 @@ export function ResultChart({
                 <i />
               </div>
             </div>
-            <strong className="bar-value">{format(row.value)}</strong>
+            <div className="chart-reading">
+              <strong className="bar-value">{format(row.value)}</strong>
+              {overview && (
+                <small>
+                  {row.successes}/{row.n}
+                </small>
+              )}
+            </div>
           </div>
         ))}
       </div>

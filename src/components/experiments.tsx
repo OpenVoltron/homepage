@@ -6,23 +6,181 @@ import { methods, robotConditions, searchConditions } from "@/content/experiment
 import { ResultChart } from "./result-chart";
 import { Reveal } from "./reveal";
 
-export function Experiments() {
+const order = ["full_voltron", "fixed_workflow", "react_style", "central_invocation"] as const;
+const families = [
+  ["T1", "Search under uncertainty"],
+  ["T2", "State-conditioned action"],
+  ["T3", "Information-grounded tasks"],
+] as const;
+const metricLabels: Record<string, string> = {
+  mean_continuous_search_score: "Mean search score",
+  succ_joint: "Joint success",
+  succ_physical: "Physical success",
+};
+
+type Family = (typeof families)[number][0];
+
+function SimulationFamily({ family, title }: { family: Family; title: string }) {
   const [branch, setBranch] = useState("overall");
-  const [metric, setMetric] = useState<"score" | "joint">("score");
+  const [joint, setJoint] = useState(false);
+  const conditions = statistics.simulation.filter((row) => row.family === family);
+  const runs = conditions.reduce(
+    (total, row) => total + Object.values(row.results).reduce((sum, result) => sum + result.n, 0),
+    0,
+  );
+  const isSearch = family === "T1";
+  const ids = conditions.map((row) => row.branch);
+  if (isSearch) ids.unshift("overall");
+  const format = (value: number) =>
+    isSearch && !joint ? value.toFixed(3) : (value * 100).toFixed(1) + "%";
+  const groups = ids
+    .filter((id) => branch === "overall" || branch === id)
+    .map((id) => {
+      const condition = conditions.find((row) => row.branch === id);
+      const metric = isSearch
+        ? joint
+          ? "Joint success"
+          : "Mean search score"
+        : metricLabels[condition!.metric];
+      const values = order.map((method) => {
+        if (isSearch) {
+          const row = statistics.search.find((row) => row.branch === id && row.method === method)!;
+          return {
+            value: joint ? row.successRate : row.score,
+            n: row.n,
+            interval: [
+              joint ? row.successLow : row.scoreLow,
+              joint ? row.successHigh : row.scoreHigh,
+            ],
+          };
+        }
+        return { ...condition!.results[method], interval: null };
+      });
+      return {
+        id,
+        label: id === "overall" ? "All T1" : id,
+        metric,
+        values,
+        leads: values.slice(1).every((other) => values[0].value > other.value),
+      };
+    });
+  return (
+    <section
+      id={isSearch ? "search" : family.toLowerCase()}
+      className="simulation-family result-chart"
+    >
+      <div className="section-line">
+        <h3>
+          {family} · {title}
+        </h3>
+        <span>{runs} runs</span>
+      </div>
+      <div className="experiment-controls">
+        <label className="select-label">
+          <span>{isSearch ? "Condition" : family + " condition"}</span>
+          <select value={branch} onChange={(event) => setBranch(event.target.value)}>
+            <option value="overall">All conditions</option>
+            {conditions.map((row) => (
+              <option key={row.branch} value={row.branch}>
+                {row.branch}
+                {isSearch && " · " + searchConditions.find((item) => item.id === row.branch)?.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        {isSearch && (
+          <div className="segmented-control" role="group" aria-label="Search metric">
+            <button aria-pressed={!joint} onClick={() => setJoint(false)}>
+              Search score
+            </button>
+            <button aria-pressed={joint} onClick={() => setJoint(true)}>
+              Joint success
+            </button>
+          </div>
+        )}
+      </div>
+      <div className="family-plots">
+        {groups.map((group) => (
+          <figure key={group.id} className="condition-plot">
+            <figcaption>
+              <strong>{group.label}</strong>
+              <span>
+                {group.metric} · {isSearch && !joint ? "0–1" : "0–100%"}
+              </span>
+            </figcaption>
+            {group.values.map((row, index) => {
+              const method = order[index];
+              return (
+                <div key={method} className="condition-row" data-color={methods[method].color}>
+                  <span>{methods[method].label}</span>
+                  <div className="condition-track" aria-hidden="true">
+                    <i style={{ width: row.value * 100 + "%" }} />
+                  </div>
+                  <span
+                    className={"bar-value" + (index === 0 && group.leads ? " leading-score" : "")}
+                  >
+                    {format(row.value)}
+                  </span>
+                </div>
+              );
+            })}
+          </figure>
+        ))}
+      </div>
+      <details className="numeric-table">
+        <summary>Values by condition{isSearch && " · 95% confidence intervals"}</summary>
+        <div className="table-scroll" tabIndex={0} role="region" aria-label={family + " results"}>
+          <table>
+            <caption className="sr-only">
+              {isSearch ? "Values and 95% confidence intervals" : "Values by condition"}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Condition</th>
+                <th scope="col">Metric</th>
+                <th scope="col">n / method</th>
+                {order.map((method) => (
+                  <th key={method} scope="col">
+                    {methods[method].label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map((group) => (
+                <tr key={group.id}>
+                  <th scope="row">{group.label}</th>
+                  <td>{group.metric}</td>
+                  <td>{group.values[0].n}</td>
+                  {group.values.map((row, index) => (
+                    <td key={order[index]}>
+                      <span
+                        className={
+                          "bar-value" + (index === 0 && group.leads ? " leading-score" : "")
+                        }
+                      >
+                        {format(row.value)}
+                      </span>
+                      {row.interval && (
+                        <small className="table-interval">
+                          {row.interval.map(format).join("–")}
+                        </small>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  );
+}
+
+export function Experiments() {
   const [scenario, setScenario] = useState("overall");
   const [costMode, setCostMode] = useState<"allMean" | "successMean" | "amortized">("allMean");
-  const order = ["full_voltron", "fixed_workflow", "react_style", "central_invocation"];
-  const searchRows = statistics.search
-    .filter((row) => row.branch === branch)
-    .sort((a, b) => order.indexOf(a.method) - order.indexOf(b.method))
-    .map((row) => ({
-      method: row.method,
-      n: row.n,
-      value: metric === "score" ? row.score : row.successRate,
-      low: metric === "score" ? row.scoreLow : row.successLow,
-      high: metric === "score" ? row.scoreHigh : row.successHigh,
-      successes: metric === "joint" ? row.successes : undefined,
-    }));
   const robotRows = statistics.robot
     .filter((row) => row.scenario === scenario)
     .sort((a) => (a.method === "full_voltron" ? -1 : 1));
@@ -33,60 +191,43 @@ export function Experiments() {
           Collaboration <em>in numbers.</em>
         </h1>
         <nav className="section-navigation" aria-label="Experiment sections">
-          <a href="#search">
-            T1 · Simulation <span>↓</span>
+          <a href="#simulation">
+            BEHAVIOR-1K simulation <span>↓</span>
           </a>
           <a href="#real-world">
-            Real world <span>↓</span>
+            Real-robot trials <span>↓</span>
           </a>
         </nav>
       </div>
-      <section id="search" className="experiment-section">
+      <section id="simulation" className="experiment-section">
         <div className="experiment-heading">
           <div>
             <span className="eyebrow">BEHAVIOR-1K</span>
-            <h2>Search under uncertainty</h2>
+            <h2>Simulation experiments</h2>
           </div>
           <span className="sample-count">
-            240 <small>runs</small>
+            {statistics.overall.reduce((sum, row) => sum + row.n, 0)} <small>simulation runs</small>
           </span>
         </div>
-        <div className="experiment-controls">
-          <label className="select-label">
-            <span id="condition-label">Condition</span>
-            <select
-              aria-labelledby="condition-label"
-              value={branch}
-              onChange={(event) => setBranch(event.target.value)}
-            >
-              {searchConditions.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.label}
-                  {item.id !== "overall" ? ` · ${item.id}` : ""}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="segmented-control" role="group" aria-label="Search metric">
-            <button aria-pressed={metric === "score"} onClick={() => setMetric("score")}>
-              Search score
-            </button>
-            <button aria-pressed={metric === "joint"} onClick={() => setMetric("joint")}>
-              Joint success
-            </button>
-          </div>
-        </div>
         <ResultChart
-          rows={searchRows}
-          title={metric === "score" ? "Mean search score" : "Joint success rate"}
-          percentage={metric === "joint"}
+          rows={order.map((method) => statistics.overall.find((row) => row.method === method)!)}
+          title="Joint success across T1–T3"
+          overview
+          percentage
         />
+        <p className="simulation-note">
+          Each condition has 10 runs per method. Bold values mark conditions where Full Voltron
+          scored higher than all three baselines.
+        </p>
+        {families.map(([family, title]) => (
+          <SimulationFamily key={family} family={family} title={title} />
+        ))}
       </section>
       <section id="real-world" className="experiment-section real-world-section">
         <div className="experiment-heading">
           <div>
             <span className="eyebrow">VOLTRON ASR-01</span>
-            <h2>From simulation to the real world</h2>
+            <h2>Real-robot experiments</h2>
           </div>
           <span className="sample-count">
             25 <small>paired trials</small>
@@ -135,7 +276,7 @@ export function Experiments() {
             ))}
           </div>
         </details>
-        <div className="scenario-overview">
+        <div className="scenario-overview result-chart">
           <h3>Across the five scenarios</h3>
           <div className="legend">
             <span data-color="rust">
@@ -170,9 +311,11 @@ export function Experiments() {
                         key={method}
                         data-color={methods[method].color}
                       >
-                        <span>{row.successes}/5</span>
+                        <span>
+                          {row.successes}/{row.n}
+                        </span>
                         <div className="mini-bar-track">
-                          <i style={{ height: `${row.rate * 100}%` }} />
+                          <i style={{ width: `${row.rate * 100}%` }} />
                         </div>
                       </div>
                     );
@@ -184,7 +327,7 @@ export function Experiments() {
             ))}
           </Reveal>
         </div>
-        <div className="cost-section">
+        <div className="cost-section result-chart">
           <div className="section-line">
             <h3>Execution cost</h3>
             <label className="sr-only" htmlFor="cost-basis">

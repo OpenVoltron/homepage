@@ -33,6 +33,20 @@ groups = read_table("exp1_t1_t3_main/tables/summary_by_group.csv")
 branches = read_table("exp1_t1_t3_main/tables/summary_by_branch.csv")
 search = [search_row(row, "overall") for row in groups if row["group"] == "T1_search"]
 search += [search_row(row, row["branch"]) for row in branches if row["family"] == "T1"]
+simulation = {}
+for row in branches:
+    condition = simulation.setdefault(row["branch"], {
+        "branch": row["branch"], "family": row["family"],
+        "metric": row["table_metric"], "results": {},
+    })
+    condition["results"][row["method"]] = {
+        "n": int(row["n"]), "value": float(row["table_mean"]),
+    }
+overall = [{
+    "method": row["method"], "n": int(row["n"]), "successes": int(row["succ_joint_n"]),
+    "value": float(row["succ_joint_rate"]), "low": float(row["succ_joint_ci_low"]),
+    "high": float(row["succ_joint_ci_high"]),
+} for row in groups if row["group"] == "overall_T1_T3"]
 robot = []
 for row in read_table("exp6_real_robot/tables/summary_by_scenario.csv"):
     robot.append({
@@ -54,7 +68,7 @@ for row in read_table("exp6_real_robot/tables/execution_costs.csv"):
 
 output = ROOT / "src/content/statistics.json"
 output.parent.mkdir(parents=True, exist_ok=True)
-output.write_text(json.dumps({"search": search, "robot": robot, "costs": costs}, indent=2) + "\n")
+output.write_text(json.dumps({"simulation": list(simulation.values()), "overall": overall, "search": search, "robot": robot, "costs": costs}, indent=2) + "\n")
 # Build-time provenance is kept outside public/ and is not imported by the website.
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs/statistics-sources.json").write_text(json.dumps(sources, indent=2) + "\n")

@@ -387,8 +387,11 @@ test("homepage features the full demo and links to each overview", async ({ page
   await expect(page.locator("h1")).toHaveText("Embodied intelligence, composed.");
   await page.locator("#demo").scrollIntoViewIfNeeded();
   const video = page.locator("#demo video");
-  await expect(video).toHaveAttribute("preload", "none");
-  expect(videoRequests).toEqual([]);
+  await expect(video).toHaveAttribute("preload", "metadata");
+  await expect
+    .poll(() => video.evaluate((element: HTMLVideoElement) => element.duration))
+    .toBeCloseTo(101.75, 1);
+  expect(videoRequests.length).toBeGreaterThan(0);
   await video.evaluate((element: HTMLVideoElement) => {
     element.muted = true;
     return element.play();
@@ -396,10 +399,12 @@ test("homepage features the full demo and links to each overview", async ({ page
   await expect
     .poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime))
     .toBeGreaterThan(0);
-  expect(await video.evaluate((element: HTMLVideoElement) => element.duration)).toBeCloseTo(
-    101.75,
-    1,
-  );
+  await video.evaluate((element: HTMLVideoElement) => {
+    element.currentTime = 60;
+  });
+  await expect
+    .poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime))
+    .toBeGreaterThan(59);
   for (const [name, target] of [
     ["Meet the architecture", "architecture"],
     ["Explore the benchmark", "benchmark"],

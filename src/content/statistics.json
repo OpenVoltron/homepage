@@ -1,4 +1,477 @@
 {
+  "simulation": [
+    {
+      "branch": "T1-A-K",
+      "family": "T1",
+      "metric": "mean_continuous_search_score",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T1-A-L",
+      "family": "T1",
+      "metric": "mean_continuous_search_score",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.9
+        }
+      }
+    },
+    {
+      "branch": "T1-A-OOD",
+      "family": "T1",
+      "metric": "mean_continuous_search_score",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 0.575
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.01875
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.8875
+        }
+      }
+    },
+    {
+      "branch": "T1-B-1",
+      "family": "T1",
+      "metric": "mean_continuous_search_score",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 0.5
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T1-B-2",
+      "family": "T1",
+      "metric": "mean_continuous_search_score",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 0.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.01875
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.10625
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.9
+        }
+      }
+    },
+    {
+      "branch": "T1-B-4",
+      "family": "T1",
+      "metric": "mean_continuous_search_score",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 0.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.009375
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.40625
+        }
+      }
+    },
+    {
+      "branch": "T2-A-On",
+      "family": "T2",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.1
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.4
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.7
+        }
+      }
+    },
+    {
+      "branch": "T2-A-Off",
+      "family": "T2",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.2
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T2-B-Sat",
+      "family": "T2",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.9
+        }
+      }
+    },
+    {
+      "branch": "T2-B-Act",
+      "family": "T2",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 0.3
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T3-A-K",
+      "family": "T3",
+      "metric": "succ_physical",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 0.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.5
+        }
+      }
+    },
+    {
+      "branch": "T3-A-Unsup",
+      "family": "T3",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T3-B-Val",
+      "family": "T3",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 0.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.8
+        }
+      }
+    },
+    {
+      "branch": "T3-B-Miss",
+      "family": "T3",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.2
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.2
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T3-B-Malf",
+      "family": "T3",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.7
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.5
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T3-B-Conf",
+      "family": "T3",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.4
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.6
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T3-C-Rel",
+      "family": "T3",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 0.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.0
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.0
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 0.9
+        }
+      }
+    },
+    {
+      "branch": "T3-C-None",
+      "family": "T3",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.4
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.5
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "branch": "T3-C-Conf",
+      "family": "T3",
+      "metric": "succ_joint",
+      "results": {
+        "fixed_workflow": {
+          "n": 10,
+          "value": 1.0
+        },
+        "central_invocation": {
+          "n": 10,
+          "value": 0.6
+        },
+        "react_style": {
+          "n": 10,
+          "value": 0.4
+        },
+        "full_voltron": {
+          "n": 10,
+          "value": 1.0
+        }
+      }
+    }
+  ],
+  "overall": [
+    {
+      "method": "fixed_workflow",
+      "n": 190,
+      "successes": 102,
+      "value": 0.5368421052631579,
+      "low": 0.4659121545624083,
+      "high": 0.6063118169510859
+    },
+    {
+      "method": "central_invocation",
+      "n": 190,
+      "successes": 24,
+      "value": 0.12631578947368421,
+      "low": 0.08637251600519863,
+      "high": 0.18107005864364445
+    },
+    {
+      "method": "react_style",
+      "n": 190,
+      "successes": 28,
+      "value": 0.14736842105263157,
+      "low": 0.10396893204343442,
+      "high": 0.20474448347026253
+    },
+    {
+      "method": "full_voltron",
+      "n": 190,
+      "successes": 154,
+      "value": 0.8105263157894737,
+      "low": 0.7488628524908028,
+      "high": 0.8598820502657925
+    }
+  ],
   "search": [
     {
       "method": "fixed_workflow",
@@ -16,8 +489,8 @@
       "method": "central_invocation",
       "branch": "overall",
       "n": 60,
-      "score": 0.0026041666666666665,
-      "scoreLow": 0.0015625,
+      "score": 0.0046875,
+      "scoreLow": 0.004687500000000001,
       "scoreHigh": 0.004687500000000001,
       "successes": 0,
       "successRate": 0.0,
@@ -28,9 +501,9 @@
       "method": "react_style",
       "branch": "overall",
       "n": 60,
-      "score": 0.16822916666666668,
-      "scoreLow": 0.10104166666666667,
-      "scoreHigh": 0.23699218749999984,
+      "score": 0.020833333333333332,
+      "scoreLow": 0.0020833333333333333,
+      "scoreHigh": 0.05520833333333334,
       "successes": 0,
       "successRate": 0.0,
       "successLow": 0.0,
@@ -172,8 +645,8 @@
       "method": "central_invocation",
       "branch": "T1-B-2",
       "n": 10,
-      "score": 0.00625,
-      "scoreLow": 0.0,
+      "score": 0.01875,
+      "scoreLow": 0.01875,
       "scoreHigh": 0.01875,
       "successes": 0,
       "successRate": 0.0,
@@ -196,9 +669,9 @@
       "method": "react_style",
       "branch": "T1-A-K",
       "n": 10,
-      "score": 0.2,
+      "score": 0.0,
       "scoreLow": 0.0,
-      "scoreHigh": 0.5,
+      "scoreHigh": 0.0,
       "successes": 0,
       "successRate": 0.0,
       "successLow": 0.0,
@@ -208,9 +681,9 @@
       "method": "react_style",
       "branch": "T1-A-L",
       "n": 10,
-      "score": 0.5,
-      "scoreLow": 0.2,
-      "scoreHigh": 0.8,
+      "score": 0.0,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0,
       "successes": 0,
       "successRate": 0.0,
       "successLow": 0.0,
@@ -220,9 +693,9 @@
       "method": "react_style",
       "branch": "T1-A-OOD",
       "n": 10,
-      "score": 0.1,
-      "scoreLow": 0.06875,
-      "scoreHigh": 0.1375,
+      "score": 0.01875,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0375,
       "successes": 0,
       "successRate": 0.0,
       "successLow": 0.0,
@@ -232,9 +705,9 @@
       "method": "react_style",
       "branch": "T1-B-1",
       "n": 10,
-      "score": 0.1,
-      "scoreLow": 0.025,
-      "scoreHigh": 0.175,
+      "score": 0.0,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0,
       "successes": 0,
       "successRate": 0.0,
       "successLow": 0.0,
@@ -244,9 +717,9 @@
       "method": "react_style",
       "branch": "T1-B-2",
       "n": 10,
-      "score": 0.09375,
-      "scoreLow": 0.01875,
-      "scoreHigh": 0.15,
+      "score": 0.10625,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.3125,
       "successes": 0,
       "successRate": 0.0,
       "successLow": 0.0,
@@ -256,9 +729,9 @@
       "method": "react_style",
       "branch": "T1-B-4",
       "n": 10,
-      "score": 0.015625,
+      "score": 0.0,
       "scoreLow": 0.0,
-      "scoreHigh": 0.046875,
+      "scoreHigh": 0.0,
       "successes": 0,
       "successRate": 0.0,
       "successLow": 0.0,
@@ -346,8 +819,8 @@
       "rate": 0.4,
       "low": 0.11762077423264783,
       "high": 0.769275718723987,
-      "unassistedKnown": 3,
-      "unassistedSuccesses": 0
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 1
     },
     {
       "scenario": "T1-R1",
@@ -357,8 +830,8 @@
       "rate": 0.8,
       "low": 0.37553462976252533,
       "high": 0.9637758913675698,
-      "unassistedKnown": 3,
-      "unassistedSuccesses": 0
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 2
     },
     {
       "scenario": "T2-N1",
@@ -379,8 +852,8 @@
       "rate": 1.0,
       "low": 0.5655175352168251,
       "high": 1.0,
-      "unassistedKnown": 4,
-      "unassistedSuccesses": 4
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 5
     },
     {
       "scenario": "T2-N2",
@@ -434,8 +907,8 @@
       "rate": 0.4,
       "low": 0.11762077423264783,
       "high": 0.769275718723987,
-      "unassistedKnown": 3,
-      "unassistedSuccesses": 0
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 1
     },
     {
       "scenario": "T4U-W1",
@@ -445,8 +918,8 @@
       "rate": 1.0,
       "low": 0.5655175352168251,
       "high": 1.0,
-      "unassistedKnown": 1,
-      "unassistedSuccesses": 0
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 4
     },
     {
       "scenario": "overall",
@@ -456,8 +929,8 @@
       "rate": 0.44,
       "low": 0.26665638881067344,
       "high": 0.6293266813020123,
-      "unassistedKnown": 21,
-      "unassistedSuccesses": 3
+      "unassistedKnown": 25,
+      "unassistedSuccesses": 5
     },
     {
       "scenario": "overall",
@@ -467,8 +940,8 @@
       "rate": 0.92,
       "low": 0.7503389104960468,
       "high": 0.9777795987151524,
-      "unassistedKnown": 18,
-      "unassistedSuccesses": 5
+      "unassistedKnown": 25,
+      "unassistedSuccesses": 12
     }
   ],
   "costs": [

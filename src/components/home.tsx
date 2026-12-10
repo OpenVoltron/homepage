@@ -78,7 +78,7 @@ export function Home() {
           controls
           muted
           playsInline
-          preload="none"
+          preload="metadata"
           width={1920}
           height={1080}
           src={asset("/media/table-a-demo.mp4")}

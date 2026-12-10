@@ -58,6 +58,10 @@ body::before {
   opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.7' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
 }
+html[data-theme="dark"] body::before {
+  /* Carry the same paper texture across the fixed header and the page. */
+  z-index: 41;
+}
 ::selection {
   background: var(--ochre-fill);
   color: var(--ink);
@@ -174,29 +178,26 @@ a {
   gap: 9px;
   min-height: 44px;
   color: var(--ink);
-  font: 600 clamp(20px, 2.4vw, 33px) / 1 var(--sans);
-  letter-spacing: -0.045em;
+}
+.project-wordmark {
+  display: block;
+  flex-shrink: 0;
+  width: clamp(100px, 11.5vw, 158px);
+  height: auto;
+}
+html[data-theme="dark"] .project-wordmark,
+html[data-theme="dark"] .footer-wordmark img {
+  filter: invert(1);
 }
 .project-mark {
   position: relative;
-  width: clamp(58px, 7vw, 102px);
+  width: clamp(50px, 5vw, 64px);
+  flex-shrink: 0;
 }
-.project-mark img {
+.project-mark svg {
   display: block;
   width: 100%;
   height: auto;
-}
-.project-mark .agent-glyph {
-  position: absolute;
-  left: 57.2%;
-  top: 29%;
-  transform: translate(-50%, -50%);
-  width: 23%;
-  height: auto;
-  color: #3b3329;
-  stroke: currentColor;
-  stroke-width: 3.4;
-  --ochre-fill: #d2ae60;
 }
 .lab-brand {
   display: block;
@@ -303,16 +304,14 @@ html[data-theme="dark"] .lab-dark {
   color: var(--muted);
 }
 .footer-wordmark {
-  font: italic var(--heading-weight) 23px var(--sans);
-  color: var(--ink);
-  display: flex;
-  gap: 12px;
-  align-items: center;
+  display: block;
+  width: 160px;
+  flex-shrink: 0;
 }
-.small-star {
-  color: var(--rust);
-  font-style: normal;
-  font-size: 25px;
+.footer-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .arrow {
   display: inline-block;
@@ -409,11 +408,29 @@ button:hover .arrow {
   width: 100%;
   min-height: 106px;
   text-align: left;
-  padding: 18px 0;
+  padding: 18px 0 18px 18px;
   border-bottom: 1px solid var(--line);
 }
 .task-list button:last-child {
   border: 0;
+}
+.task-list button.active {
+  position: relative;
+  color: var(--rust);
+  background: color-mix(in srgb, var(--rust) 7%, transparent);
+}
+.task-list button.active::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--rust);
+}
+.task-list button.active > span:first-child {
+  color: var(--rust);
+}
+.task-list button.active .arrow {
+  opacity: 1;
 }
 .task-list button > span:first-child {
   font: italic var(--heading-weight) 21px var(--sans);
@@ -788,40 +805,36 @@ thead th:not(:first-child) {
   background: var(--surface);
 }
 .mini-bars {
-  display: flex;
-  gap: 12px;
-  height: 150px;
-  border-bottom: 1px solid var(--line);
-  padding: 0 15px;
+  display: grid;
+  gap: 10px;
 }
 .mini-bar-column {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+  gap: 6px;
 }
 .mini-bar-column > span {
+  grid-column: 2;
+  grid-row: 1;
   font-size: 11px;
-  color: var(--muted);
 }
 .mini-bar-track {
-  width: 100%;
-  height: 120px;
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
+  grid-column: 1;
+  grid-row: 1;
+  height: 9px;
+  background: var(--tint);
 }
 .mini-bar-track i {
   display: block;
-  width: 100%;
+  height: 100%;
   background: var(--color);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 600ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms ease;
 }
 .is-visible .mini-bar-track i {
-  transform: scaleY(1);
+  transform: scaleX(1);
 }
 .scenario-column strong {
   display: block;
@@ -869,9 +882,6 @@ thead th:not(:first-child) {
   }
   .scenario-grid {
     gap: 10px;
-  }
-  .mini-bars {
-    padding-inline: 5px;
   }
 }
 @media (max-width: 800px) {
@@ -942,6 +952,11 @@ thead th:not(:first-child) {
     justify-content: center;
     padding: 10px;
     border: 0;
+  }
+  .task-list button.active::before {
+    inset: auto 12% 0;
+    width: auto;
+    height: 3px;
   }
   .task-list strong,
   .task-list .arrow {
@@ -1017,7 +1032,7 @@ thead th:not(:first-child) {
     padding: 24px 0;
   }
   .footer-wordmark {
-    font-size: 20px;
+    width: 138px;
   }
   .page-wrap {
     width: 89%;
@@ -1178,14 +1193,7 @@ thead th:not(:first-child) {
   .scenario-column {
     padding: 10px 5px;
   }
-  .mini-bars {
-    gap: 10px;
-    padding-inline: 8px;
-    height: 135px;
-  }
-  .mini-bar-track {
-    height: 105px;
-  }
+
   .scenario-column strong {
     min-height: 36px;
   }
@@ -1224,6 +1232,111 @@ thead th:not(:first-child) {
     opacity: 1;
   }
   .mini-bar-track i {
-    transform: scaleY(1);
+    transform: scaleX(1);
   }
+}
+
+.simulation-family {
+  margin-block: 2.5rem;
+}
+.simulation-family h3 {
+  font-size: clamp(20px, 2.5vw, 28px);
+}
+.simulation-family .section-line > span,
+.simulation-note {
+  color: var(--muted);
+}
+.simulation-note,
+.simulation-family .experiment-controls {
+  margin-top: 1.5rem;
+}
+.simulation-family .leading-score {
+  color: var(--rust);
+}
+.experiments-page .real-world-section {
+  border-top: 3px solid var(--blue);
+  padding-top: clamp(32px, 5vw, 64px);
+}
+
+.family-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px clamp(20px, 4vw, 56px);
+  margin-block: 24px;
+}
+.condition-plot {
+  min-width: 0;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.condition-plot figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+.condition-plot figcaption span,
+.table-interval {
+  color: var(--muted);
+  font-size: 11px;
+}
+.condition-row {
+  display: grid;
+  grid-template-columns: minmax(76px, 8.5em) minmax(0, 1fr) 5ch;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  min-height: 24px;
+}
+.condition-row .bar-value {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.condition-row .leading-score {
+  font-weight: 700;
+}
+.condition-track {
+  height: 9px;
+  background: var(--tint);
+}
+.condition-track i {
+  display: block;
+  height: 100%;
+  background: var(--color);
+}
+.chart-reading {
+  text-align: right;
+}
+.chart-reading small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.overview-chart .bar-track {
+  height: 20px;
+}
+.overview-chart .chart-heading h3 {
+  font-size: clamp(21px, 2.2vw, 30px);
+}
+@media (max-width: 760px) {
+  .family-plots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.table-interval {
+  display: block;
+}
+.simulation-family caption {
+  text-align: left;
+  padding-block: 12px;
+}
+.simulation-family td .bar-value {
+  font: inherit;
+}
+.simulation-family td .leading-score {
+  font-weight: 700;
 }

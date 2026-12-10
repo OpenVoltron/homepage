@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
+import { SpecialistPanel } from "./specialist-panel";
+import { specialists } from "@/content/specialists";
 import {
   responsibilities,
   scenarios,
@@ -16,6 +18,51 @@ import { AgentGlyph } from "./agent-glyph";
 import { SearchTrace } from "./field-stories";
 import { ContractTarget, ContractStageArt } from "./contract-art";
 import styles from "./architecture.module.css";
+
+function Exchange({ down, up, label }: { down: ReactNode; up: ReactNode; label: string }) {
+  return (
+    <div className={styles.exchange} role="group" aria-label={label}>
+      <span className={styles.down}>{down}</span>
+      <span className={styles.up}>{up}</span>
+    </div>
+  );
+}
+
+function SpecialistCapabilities() {
+  const [selected, setSelected] = useState<keyof typeof specialists | null>(null);
+  return (
+    <div className={styles.specialists} role="group" aria-label="Specialist agents">
+      <span className={styles.specialistLabel}>Assigned specialist</span>
+      {(["vision", "navigation", "action"] as const).map((id) => (
+        <button
+          key={id}
+          type="button"
+          id={`specialist-${id}`}
+          aria-expanded={selected === id}
+          aria-controls={`capabilities-${id}`}
+          onClick={() => setSelected(selected === id ? null : id)}
+        >
+          <AgentGlyph id={id} />
+          <strong>{specialists[id].name}</strong>
+        </button>
+      ))}
+      {(["vision", "navigation", "action"] as const).map((id) => {
+        return (
+          <section
+            hidden={selected !== id}
+            id={`capabilities-${id}`}
+            key={id}
+            className={styles.capabilities}
+            aria-labelledby={`specialist-${id}`}
+          >
+            <SpecialistPanel id={id} />
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
 function ArchitectureMap() {
   return (
     <section className={styles.map} aria-label="Contract-driven architecture">
@@ -31,15 +78,18 @@ function ArchitectureMap() {
           <b aria-hidden="true">↔</b> Digital tools
         </span>
       </div>
-      <div className={styles.brainLinks}>
-        <span>
-          ↓ Subtask <i>q</i>
-        </span>
-        <span>↑ Outcome &amp; evidence</span>
-      </div>
+      <Exchange
+        label="Brain sends a subtask to Harness. Harness returns the outcome and evidence to Brain."
+        down={
+          <>
+            Subtask <i>q</i>
+          </>
+        }
+        up="Outcome & evidence"
+      />
       <div className={styles.harness}>
         <h2>Embodied Harness</h2>
-        <div className={styles.escalationExit}>↑ Escalate to Brain</div>
+        <div className={styles.escalationExit}>Escalate to Brain</div>
         <div className={styles.controlGraph}>
           <svg className={styles.markerDefinitions} aria-hidden="true">
             {" "}
@@ -70,14 +120,6 @@ function ArchitectureMap() {
               <path d="M625 66V42Q625 32 615 32H385Q375 32 375 42V66" />
               <path d="M880 66V12Q880 2 870 2H365Q355 2 355 12V66" />
               <path className={styles.escalationWire} d="M955 66V-12" />
-              {[106, 369, 631, 894].map((x) => (
-                <path
-                  key={x}
-                  d={`M${x} 157V197`}
-                  strokeDasharray="4 5"
-                  markerStart="url(#control-arrow)"
-                />
-              ))}
             </g>
           </svg>
           <svg
@@ -96,14 +138,6 @@ function ArchitectureMap() {
               ].map((path) => (
                 <path key={path} d={path} />
               ))}
-              {[102, 397].map((x) => (
-                <path
-                  key={x}
-                  d={`M${x} 230V270`}
-                  strokeDasharray="4 5"
-                  markerStart="url(#control-arrow)"
-                />
-              ))}
             </g>
           </svg>
           <div className={styles.returnLoops} aria-hidden="true">
@@ -118,63 +152,59 @@ function ArchitectureMap() {
               </div>
             ))}
           </div>
-          <div className={styles.liveState}>
-            <span aria-hidden="true">↔</span>
-            Live state synchronization
-            <span aria-hidden="true">↔</span>
-          </div>
-        </div>
-      </div>
-      <div className={styles.contractLinks}>
-        <span>
-          ↓ <i>K</i> Contract
-        </span>
-        <span>
-          ↑ <i>R</i> Stepwise report
-        </span>
-      </div>
-      <div className={styles.specialists}>
-        {(["vision", "navigation", "action"] as const).map((id) => (
-          <div key={id}>
-            <AgentGlyph id={id} />
-            <strong>{id[0].toUpperCase() + id.slice(1)}</strong>
-            <span aria-label="Local execution loop">↻</span>
-          </div>
-        ))}
-      </div>
-      <details className={styles.memory}>
-        <summary>
-          <AgentGlyph id="memory" />
-          <strong>Memory</strong>
-          <span>Shared context</span>
-          <b aria-hidden="true">＋</b>
-        </summary>
-        <div className={styles.memoryFlow}>
-          <div>
-            <strong>Harness live state</strong>
-            <p>Owns progress, responsibility and completion verdicts.</p>
-          </div>
-          <span className={styles.memoryArrow}>↓ State projection</span>
-          <div className={styles.workingMemory}>
-            <strong>Working memory</strong>
-            <p>Task context, observations and evidence provenance.</p>
-            <div>Retrieved experience</div>
-          </div>
-          <div className={styles.contextExchange}>↔ Shared with Brain and specialists</div>
-          <div className={styles.memoryExchange}>
-            <span>↓ Consolidate after the task</span>
-            <span>↑ Task-conditioned retrieval</span>
-          </div>
-          <div>
-            <strong>Long-term memory</strong>
-            <div className={styles.memoryStores}>
-              {["Semantic", "Episodic", "Procedural", "Causal"].map((name) => (
-                <span key={name}>{name}</span>
-              ))}
+          <div className={styles.stateBand}>
+            <div className={styles.liveState}>Harness live state</div>
+            <div className={styles.projection}>
+              <span>State projection</span>
+              <i aria-hidden="true" />
             </div>
+            <details className={styles.memory}>
+              <summary>
+                <AgentGlyph id="memory" />
+                <strong>Memory</strong>
+                <b aria-hidden="true">＋</b>
+              </summary>
+              <div className={styles.memoryFlow}>
+                <div className={styles.memoryNode}>
+                  <strong>Working memory</strong>
+                  <p>
+                    Shares current task progress, observations and evidence with Brain and the
+                    specialists.
+                  </p>
+                </div>
+                <Exchange
+                  label="Working memory and long-term memory exchange experience."
+                  down="Consolidate after task"
+                  up="Retrieve for task"
+                />
+                <div className={styles.memoryNode}>
+                  <strong>Long-term memory</strong>
+                  <div className={styles.memoryStores}>
+                    {["Semantic", "Episodic", "Procedural", "Causal"].map((name) => (
+                      <span key={name}>{name}</span>
+                    ))}
+                  </div>
+                  <p>Retrieved experience informs the next task through working memory.</p>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
-      </details>
+      </div>
+      <Exchange
+        label="Harness sends a contract to the assigned specialist. The specialist reports each step back to Harness."
+        down={
+          <>
+            <i>K</i> Contract
+          </>
+        }
+        up={
+          <>
+            <i>R</i> Stepwise report
+          </>
+        }
+      />
+      <SpecialistCapabilities />
     </section>
   );
 }

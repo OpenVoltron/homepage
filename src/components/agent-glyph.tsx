@@ -1,12 +1,21 @@
 import type { AgentId } from "@/content/architecture";
 
+export function BrainOutline() {
+  return <path d="M18 59 12 29 38 9 66 22 61 57 40 72Z" fill="var(--ochre-fill)" />;
+}
+
+export function BrainMesh() {
+  return <path d="m38 9 2 63M12 29l49 28M18 59l48-37" />;
+}
+
 export function AgentGlyph({ id }: { id: AgentId }) {
   return (
     <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className="agent-glyph">
       {id === "brain" && (
         <>
-          <path d="M18 59 12 29 38 9 66 22 61 57 40 72Z" fill="var(--ochre-fill)" />
-          <path d="m38 9 2 63M12 29l49 28M18 59l48-37M26 34l12-6 15 7-13 9Z" />
+          <BrainOutline />
+          <BrainMesh />
+          <path d="M26 34l12-6 15 7-13 9Z" />
           <circle cx="40" cy="35" r="3" fill="currentColor" />
         </>
       )}

@@ -128,5 +128,59 @@
     "source_status": "Development demonstration referenced for object identities, protected-object constraint and coffee-table destination. Not a formal aggregate statistic. No source frame is used as a cutout.",
     "task_semantics": "Blue-marked bottle moves to the living-room coffee table; orange-marked bottle stays in place. Placement requires release and stable support. The authored scenes simplify spatial layout; the protected-object vignette is not a measured room location.",
     "contract_examples": "Vision owns identification and may request Navigation; Navigation owns transport and may request Action; Action owns placement and may request Vision. Each peer receives a child contract through Harness; ownership returns to the original agent."
+  },
+  "specialist_project_marks": {
+    "images/projects/grounding-dino.webp": "https://raw.githubusercontent.com/IDEA-Research/GroundingDINO/main/.asset/grounding_dino_logo.png",
+    "images/projects/nav2.webp": "https://raw.githubusercontent.com/ros-navigation/navigation2/main/doc/nav2_logo.png",
+    "images/projects/graspnet.webp": "https://user-images.githubusercontent.com/12446953/208367719-4ef7922f-4001-41f7-aa9f-076e462d1325.png",
+    "images/projects/meta.svg": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/meta.svg"
+  },
+  "specialist_figures": {
+    "generator": "scripts/prepare_specialist_figures.py",
+    "files": [
+      {
+        "file": "images/specialists/bottle-mask.webp",
+        "inputs": [
+          "logs/tc_esm_bottle_20261008_FgtpIR/snapshot_000/zed_link_1791440517905657924/rgb.png",
+          "logs/tc_esm_bottle_20261008_FgtpIR/snapshot_000/zed_link_1791440517905657924/target_mask.png"
+        ],
+        "output_sha256": "708b0c5b09401833c49ddc7792621c171194382181742ca172c9ba6c9cbed55d"
+      },
+      {
+        "file": "images/specialists/grasp-proposal.webp",
+        "inputs": [
+          "logs/tc_esm_bottle_20261008_FgtpIR/snapshot_000/zed_link_1791440517905657924/depth.npy",
+          "logs/tc_esm_bottle_20261008_FgtpIR/snapshot_000/zed_link_1791440517905657924/target_mask.png",
+          "logs/tc_esm_bottle_20261008_FgtpIR/snapshot_000/zed_link_1791440517905657924/metadata.json",
+          "logs/tc_esm_bottle_20261008_FgtpIR/candidates_000.jsonl"
+        ],
+        "output_sha256": "adcede19f74b0f0fa52537933d2dca2a596a843f24884ece3ade1075ee05a47c"
+      },
+      {
+        "file": "images/specialists/depth-guard.webp",
+        "inputs": [
+          "logs/approach_depth_direction_20261029/records/nav_c50efd1f743742249d4fc38a75a59c3f.depth_1.npz",
+          "logs/approach_depth_direction_20261029/replay_checks.json",
+          "logs/approach_depth_direction_20261029/deployment/staged/drive_safety.py"
+        ],
+        "output_sha256": "9aaa39bb220b97a00477f328c35ae0560456b8b371538e63616d313d263059f5"
+      },
+      {
+        "file": "images/specialists/search-map.webp",
+        "inputs": [
+          "logs/room_search_map_preview/room0.png",
+          "logs/room_search_map_preview/room0.json"
+        ],
+        "output_sha256": "e25d639f59a77ca039ce0ff359419140b8f7a6174ea9f24fb69704c287702b1f"
+      },
+      {
+        "file": "images/specialists/bottle-placement.webp",
+        "inputs": [
+          "logs/bcb_v1/development_t2_bottle_conditional_place/full_voltron/t2b_terminal_verified_full_20261017_032540/video_4_last.png",
+          "logs/bcb_v1/development_t2_bottle_conditional_place/full_voltron/t2b_terminal_verified_full_20261017_032540/final_report.json"
+        ],
+        "output_sha256": "599c9b1d47b4303e1d56f7af4b28e53e43e9aeaa94b8390bbab35d0aa89d8975"
+      }
+    ]
   }
 }
