@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "processing": "Selected camera views, WebP stills and silent H.264 clips at recorded speed. Contract diagrams are authored SVG scene components. Original archive files are not copied to public.",
+  "processing": "The homepage features a full, log-synchronized ASR-01 task replay with marked playback speeds. Other selected camera views and clips preserve their original processing.",
   "assets": [
     {
       "file": "fan-result.webp",
@@ -79,6 +79,23 @@
       "source_sha256": "f03548de6bc06806933cfd8b55442afa78d571a8cdbb1368f77065ac1bf041e0",
       "output_sha256": "1c0ced293c5795a17ce355922999120049bb0e3ba3d73e4b95db1cdd9feed938",
       "bytes": 902025
+    },
+    {
+      "file": "table-a-demo.mp4",
+      "kind": "showcase",
+      "source": "logs/demo_exports/RR-T2-N1-06-F/voltron_showcase_1080p.mp4",
+      "source_sha256": "dd3602313e952b9d3cda842aa50cf6e70f7662e0104377692cfef11331f4eac2",
+      "output_sha256": "dd3602313e952b9d3cda842aa50cf6e70f7662e0104377692cfef11331f4eac2",
+      "bytes": 21536150
+    },
+    {
+      "file": "table-a-poster.webp",
+      "kind": "image",
+      "source": "logs/demo_exports/RR-T2-N1-06-F/demo_poster.jpg",
+      "crop": [0, 0, 1920, 1080],
+      "source_sha256": "fbbdace5979ae93ccf328cfef7426c8fbcc18f8d76a2cde5e75546efc90ebd97",
+      "output_sha256": "a6a54d2420b9310d31d430a6bf101f8517780a9dee3233c58d5437c10312b463",
+      "bytes": 38802
     }
   ],
   "stories": [

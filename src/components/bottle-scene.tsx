@@ -1,11 +1,8 @@
 "use client";
 
 import type { BottleTask, StageId } from "@/content/architecture";
-import { useText } from "./preferences";
 import styles from "./contract-art.module.css";
-
 type SceneState = "ready" | "working" | "incomplete" | "observed" | "done" | "blocked";
-
 // Authored scene geometry: the blue target and orange protected bottle retain
 // their roles from the simulation; these drawings are protocol illustrations.
 function Bottle({
@@ -46,7 +43,6 @@ function Bottle({
     </g>
   );
 }
-
 function Table() {
   return (
     <g>
@@ -70,7 +66,6 @@ function Table() {
     </g>
   );
 }
-
 function Room() {
   return (
     <g>
@@ -99,7 +94,6 @@ function Room() {
     </g>
   );
 }
-
 function Arm({ released, blocked = false }: { released: boolean; blocked?: boolean }) {
   return (
     <g>
@@ -148,7 +142,6 @@ function Arm({ released, blocked = false }: { released: boolean; blocked?: boole
     </g>
   );
 }
-
 function IdentifyScene({ state }: { state: SceneState }) {
   const hidden = state === "incomplete" || state === "ready" || state === "blocked";
   return (
@@ -182,7 +175,6 @@ function IdentifyScene({ state }: { state: SceneState }) {
     </>
   );
 }
-
 function CarryScene({ state }: { state: SceneState }) {
   const arrived = state === "done" || state === "observed" || state === "incomplete";
   const x = arrived ? 340 : state === "working" ? 227 : 115;
@@ -231,7 +223,6 @@ function CarryScene({ state }: { state: SceneState }) {
     </>
   );
 }
-
 function PlaceScene({ state }: { state: SceneState }) {
   const released = state === "done" || state === "observed";
   return (
@@ -257,7 +248,6 @@ function PlaceScene({ state }: { state: SceneState }) {
     </>
   );
 }
-
 function sceneState(stage: StageId): SceneState {
   if (["success", "return", "report", "resume", "childReturn"].includes(stage)) return "done";
   if (["missing", "continue"].includes(stage)) return "incomplete";
@@ -268,24 +258,14 @@ function sceneState(stage: StageId): SceneState {
 }
 
 export function BottleScene({ task, stage }: { task: BottleTask; stage: StageId }) {
-  const t = useText();
   const state =
     task === "place" && ["request", "child"].includes(stage) ? "observed" : sceneState(stage);
   const description =
     task === "identify"
-      ? t(
-          "Illustrated bottle inspection: distinguish the blue target from the orange protected bottle.",
-          "瓶子辨识插画：区分蓝色目标瓶与橙色保护瓶。",
-        )
+      ? "Illustrated bottle inspection: distinguish the blue target from the orange protected bottle."
       : task === "carry"
-        ? t(
-            "Illustrated transport: a robot carries the blue bottle toward the coffee table.",
-            "持瓶搬运插画：机器人将蓝色瓶子搬运到茶几前。",
-          )
-        : t(
-            "Illustrated placement: the gripper, blue bottle and coffee table show the current release state.",
-            "瓶子放置插画：夹爪、蓝色瓶子与茶几呈现当前释放状态。",
-          );
+        ? "Illustrated transport: a robot carries the blue bottle toward the coffee table."
+        : "Illustrated placement: the gripper, blue bottle and coffee table show the current release state.";
   return (
     <svg
       className={styles.scene}
@@ -307,16 +287,12 @@ export function BottleScene({ task, stage }: { task: BottleTask; stage: StageId 
 }
 
 export function BottleTarget({ task }: { task: BottleTask }) {
-  const t = useText();
   return (
     <svg
       className={styles.target}
       viewBox="0 0 420 240"
       role="img"
-      aria-label={t(
-        "Blue-marked bottle and coffee table; orange-marked bottle stays in place.",
-        "蓝色标记瓶与茶几，橙色标记瓶保持原位。",
-      )}
+      aria-label="Blue-marked bottle and coffee table; orange-marked bottle stays in place."
     >
       <path d="m22 47 217-29 157 89-207 106L22 173Z" fill="var(--art-wall)" />
       <circle cx="297" cy="68" r="42" fill="var(--art-ochre)" opacity=".6" />

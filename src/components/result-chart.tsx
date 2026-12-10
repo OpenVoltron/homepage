@@ -2,9 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { methods } from "@/content/experiment-labels";
-import { usePreferences, useText } from "./preferences";
 import { Reveal } from "./reveal";
-
 export type ChartRow = {
   method: string;
   value: number;
@@ -23,15 +21,13 @@ export function ResultChart({
   title: string;
   percentage?: boolean;
 }) {
-  const { language } = usePreferences();
-  const t = useText();
   const format = (value: number) =>
     percentage ? `${(value * 100).toFixed(1)}%` : value.toFixed(3);
   return (
     <Reveal className="result-chart">
       <div className="chart-heading">
         <h3>{title}</h3>
-        <span>{t("95% confidence intervals", "95% 置信区间")}</span>
+        <span>95% confidence intervals</span>
       </div>
       <div className="chart-axis" aria-hidden="true">
         <span>{percentage ? "0%" : "0"}</span>
@@ -43,7 +39,7 @@ export function ResultChart({
       <div
         className="chart-rows"
         role="img"
-        aria-label={`${title}. ${rows.map((row) => `${methods[row.method][language]}: ${format(row.value)}, ${t("95% interval", "95% 区间")} ${format(row.low)}–${format(row.high)}, n=${row.n}`).join("; ")}`}
+        aria-label={`${title}. ${rows.map((row) => `${methods[row.method].label}: ${format(row.value)}, ${"95% interval"} ${format(row.low)}–${format(row.high)}, n=${row.n}`).join("; ")}`}
       >
         {rows.map((row, index) => (
           <div
@@ -53,7 +49,7 @@ export function ResultChart({
             style={{ "--row-delay": `${index * 70}ms` } as CSSProperties}
           >
             <div className="bar-label">
-              {methods[row.method][language]}
+              {methods[row.method].label}
               <span>
                 {row.successes !== undefined ? `${row.successes}/${row.n}` : `n = ${row.n}`}
               </span>
@@ -73,13 +69,13 @@ export function ResultChart({
         ))}
       </div>
       <details className="numeric-table">
-        <summary>{t("View values", "查看数值")}</summary>
+        <summary>View values</summary>
         <div className="table-scroll">
           <table>
             <caption className="sr-only">{title}</caption>
             <thead>
               <tr>
-                <th scope="col">{t("Method", "方法")}</th>
+                <th scope="col">Method</th>
                 <th scope="col">n</th>
                 <th scope="col">{title}</th>
                 <th scope="col">95% CI</th>
@@ -88,7 +84,7 @@ export function ResultChart({
             <tbody>
               {rows.map((row) => (
                 <tr key={row.method}>
-                  <th scope="row">{methods[row.method][language]}</th>
+                  <th scope="row">{methods[row.method].label}</th>
                   <td>{row.n}</td>
                   <td>{format(row.value)}</td>
                   <td>

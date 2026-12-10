@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-const initializePreferences = `(()=>{try{const l=localStorage.getItem('voltron-language');document.documentElement.lang=l==='zh'?'zh':'en';const t=localStorage.getItem('voltron-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}})()`;
+const initializePreferences = `(()=>{try{const t=localStorage.getItem('voltron-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

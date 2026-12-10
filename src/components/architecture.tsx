@@ -11,39 +11,35 @@ import {
   type ContractExample,
   type StageId,
 } from "@/content/architecture";
-import { usePreferences, useText } from "./preferences";
 import { Arrow } from "./site-shell";
 import { AgentGlyph } from "./agent-glyph";
 import { SearchTrace } from "./field-stories";
 import { ContractTarget, ContractStageArt } from "./contract-art";
 import styles from "./architecture.module.css";
-
 function ArchitectureMap() {
-  const t = useText();
-  const { language } = usePreferences();
   return (
-    <section className={styles.map} aria-label={t("Contract-driven architecture", "契约驱动架构")}>
+    <section className={styles.map} aria-label="Contract-driven architecture">
       <div className={styles.brainRow}>
         <span>
-          {t("User task", "用户任务")} <b aria-hidden="true">→</b>
+          User task <b aria-hidden="true">→</b>
         </span>
         <div className={styles.brain}>
           <AgentGlyph id="brain" />
           <strong>Brain</strong>
         </div>
         <span>
-          <b aria-hidden="true">↔</b> {t("Digital tools", "数字工具")}
+          <b aria-hidden="true">↔</b> Digital tools
         </span>
       </div>
       <div className={styles.brainLinks}>
         <span>
-          ↓ {t("Subtask", "子任务")} <i>q</i>
+          ↓ Subtask <i>q</i>
         </span>
-        <span>↑ {t("Outcome & evidence", "结果与证据")}</span>
+        <span>↑ Outcome &amp; evidence</span>
       </div>
       <div className={styles.harness}>
         <h2>Embodied Harness</h2>
-        <div className={styles.escalationExit}>↑ {t("Escalate to Brain", "升级至 Brain")}</div>
+        <div className={styles.escalationExit}>↑ Escalate to Brain</div>
         <div className={styles.controlGraph}>
           <svg className={styles.markerDefinitions} aria-hidden="true">
             {" "}
@@ -111,30 +107,30 @@ function ArchitectureMap() {
             </g>
           </svg>
           <div className={styles.returnLoops} aria-hidden="true">
-            <span>{t("Resume", "恢复执行")}</span>
-            <span>{t("Continue", "继续执行")}</span>
+            <span>Resume</span>
+            <span>Continue</span>
           </div>
-          <span className={styles.failureLabel}>{t("Failure", "失败")}</span>
+          <span className={styles.failureLabel}>Failure</span>
           <div className={styles.modules}>
             {responsibilities.map((item) => (
               <div className={styles.module} data-module={item.id} key={item.id}>
-                {item.label[language]}
+                {item.label}
               </div>
             ))}
           </div>
           <div className={styles.liveState}>
             <span aria-hidden="true">↔</span>
-            {t("Live state synchronization", "实时状态同步")}
+            Live state synchronization
             <span aria-hidden="true">↔</span>
           </div>
         </div>
       </div>
       <div className={styles.contractLinks}>
         <span>
-          ↓ <i>K</i> {t("Contract", "契约")}
+          ↓ <i>K</i> Contract
         </span>
         <span>
-          ↑ <i>R</i> {t("Stepwise report", "逐步汇报")}
+          ↑ <i>R</i> Stepwise report
         </span>
       </div>
       <div className={styles.specialists}>
@@ -142,7 +138,7 @@ function ArchitectureMap() {
           <div key={id}>
             <AgentGlyph id={id} />
             <strong>{id[0].toUpperCase() + id.slice(1)}</strong>
-            <span aria-label={t("Local execution loop", "局部执行循环")}>↻</span>
+            <span aria-label="Local execution loop">↻</span>
           </div>
         ))}
       </div>
@@ -150,46 +146,29 @@ function ArchitectureMap() {
         <summary>
           <AgentGlyph id="memory" />
           <strong>Memory</strong>
-          <span>{t("Shared context", "共享上下文")}</span>
+          <span>Shared context</span>
           <b aria-hidden="true">＋</b>
         </summary>
         <div className={styles.memoryFlow}>
           <div>
-            <strong>{t("Harness live state", "Harness 实时状态")}</strong>
-            <p>
-              {t(
-                "Owns progress, responsibility and completion verdicts.",
-                "维护任务进展、责任归属与完成判定。",
-              )}
-            </p>
+            <strong>Harness live state</strong>
+            <p>Owns progress, responsibility and completion verdicts.</p>
           </div>
-          <span className={styles.memoryArrow}>↓ {t("State projection", "状态投影")}</span>
+          <span className={styles.memoryArrow}>↓ State projection</span>
           <div className={styles.workingMemory}>
-            <strong>{t("Working memory", "工作记忆")}</strong>
-            <p>
-              {t(
-                "Task context, observations and evidence provenance.",
-                "任务上下文、观察与证据来源。",
-              )}
-            </p>
-            <div>{t("Retrieved experience", "检索得到的经验")}</div>
+            <strong>Working memory</strong>
+            <p>Task context, observations and evidence provenance.</p>
+            <div>Retrieved experience</div>
           </div>
-          <div className={styles.contextExchange}>
-            ↔ {t("Shared with Brain and specialists", "与 Brain 及专家 Agent 共享")}
-          </div>
+          <div className={styles.contextExchange}>↔ Shared with Brain and specialists</div>
           <div className={styles.memoryExchange}>
-            <span>↓ {t("Consolidate after the task", "任务结束后巩固")}</span>
-            <span>↑ {t("Task-conditioned retrieval", "按任务检索")}</span>
+            <span>↓ Consolidate after the task</span>
+            <span>↑ Task-conditioned retrieval</span>
           </div>
           <div>
-            <strong>{t("Long-term memory", "长期记忆")}</strong>
+            <strong>Long-term memory</strong>
             <div className={styles.memoryStores}>
-              {[
-                t("Semantic", "语义"),
-                t("Episodic", "情景"),
-                t("Procedural", "程序"),
-                t("Causal", "因果"),
-              ].map((name) => (
+              {["Semantic", "Episodic", "Procedural", "Causal"].map((name) => (
                 <span key={name}>{name}</span>
               ))}
             </div>
@@ -199,68 +178,53 @@ function ArchitectureMap() {
     </section>
   );
 }
-
 function Contract({ stage, example }: { stage: StageId; example: ContractExample }) {
-  const { language } = usePreferences();
-  const t = useText();
   const verified = stage === "success" || stage === "return";
   const closed = verified || stage === "exhausted" || stage === "escalate";
   return (
     <div className={styles.contract} data-closed={closed} data-verified={verified}>
       <div className={styles.contractHeader}>
         <i>K</i>
-        <strong>{t("Responsibility contract", "责任契约")}</strong>
+        <strong>Responsibility contract</strong>
         <span>{example.owner}</span>
       </div>
-      <p className={styles.goal}>{example.goal[language]}</p>
+      <p className={styles.goal}>{example.goal}</p>
       <ContractTarget example={example} />
       <div className={styles.criteria}>
         <span>
           <b aria-hidden="true">{verified ? "✓" : "○"}</b>
-          {example.criteria[0][language]}
+          {example.criteria[0]}
         </span>
         <span>
           <b aria-hidden="true">{verified ? "✓" : "○"}</b>
-          {example.criteria[1][language]}
+          {example.criteria[1]}
         </span>
       </div>
       <details className={styles.boundaries}>
         <summary>
-          {t("Execution boundaries", "执行边界")} <span aria-hidden="true">＋</span>
+          Execution boundaries <span aria-hidden="true">＋</span>
         </summary>
         <dl>
           <div>
             <dt>U</dt>
-            <dd>{example.authority[language]}</dd>
+            <dd>{example.authority}</dd>
           </div>
           <div>
             <dt>B</dt>
-            <dd>
-              {t(
-                "Local steps, recovery retries and assistance calls each have a limit.",
-                "局部步数、恢复重试与协助调用各有上限。",
-              )}
-            </dd>
+            <dd>Local steps, recovery retries and assistance calls each have a limit.</dd>
           </div>
           <div>
             <dt>X</dt>
-            <dd>
-              {t(
-                "Close on verified completion, unrecoverable failure or exhausted budget.",
-                "核验完成、不可恢复故障或预算耗尽时结束委派。",
-              )}
-            </dd>
+            <dd>Close on verified completion, unrecoverable failure or exhausted budget.</dd>
           </div>
         </dl>
       </details>
-      {closed && <div className={styles.closed}>{t("Closed", "已关闭")}</div>}
+      {closed && <div className={styles.closed}>Closed</div>}
     </div>
   );
 }
 
 export function Architecture() {
-  const t = useText();
-  const { language } = usePreferences();
   const [exampleIndex, setExampleIndex] = useState(2);
   const example = contractExamples[exampleIndex];
   const [scenarioIndex, setScenarioIndex] = useState(0);
@@ -272,22 +236,14 @@ export function Architecture() {
     <main id="main" className="page-wrap">
       <div className="page-heading">
         <h1>
-          {t("Coordination", "以契约")} <em>{t("by contract.", "协同。")}</em>
+          Coordination <em>by contract.</em>
         </h1>
       </div>
       <ArchitectureMap />
-      <section
-        id="contract"
-        className={styles.explorer}
-        aria-label={t("Follow a contract", "追踪一份契约")}
-      >
+      <section id="contract" className={styles.explorer} aria-label="Follow a contract">
         <div className={styles.taskHeader}>
-          <h2>{t("The blue bottle → the coffee table.", "蓝色瓶 → 客厅茶几。")}</h2>
-          <div
-            className={styles.taskSelector}
-            role="group"
-            aria-label={t("Bottle subtasks", "瓶子子任务")}
-          >
+          <h2>The blue bottle → the coffee table.</h2>
+          <div className={styles.taskSelector} role="group" aria-label="Bottle subtasks">
             {contractExamples.map((entry, index) => (
               <button
                 key={entry.id}
@@ -298,19 +254,15 @@ export function Architecture() {
                   setStepIndex(0);
                 }}
               >
-                <span>{entry.label[language]}</span>
+                <span>{entry.label}</span>
                 <span>{entry.owner}</span>
               </button>
             ))}
           </div>
         </div>
         <div className={styles.explorerHeading}>
-          <span className={styles.contractLabel}>{t("Follow a contract", "追踪一份契约")}</span>
-          <div
-            className={styles.scenarios}
-            role="group"
-            aria-label={t("Execution scenarios", "执行情境")}
-          >
+          <span className={styles.contractLabel}>Follow a contract</span>
+          <div className={styles.scenarios} role="group" aria-label="Execution scenarios">
             {scenarios.map((entry, index) => (
               <button
                 key={entry.id}
@@ -321,7 +273,7 @@ export function Architecture() {
                   setStepIndex(0);
                 }}
               >
-                {entry.label[language]}
+                {entry.label}
               </button>
             ))}
           </div>
@@ -335,29 +287,25 @@ export function Architecture() {
               <span>{stage.to}</span>
             </div>
             <div className={styles.stageContent} aria-live="polite" aria-atomic="true">
-              <h3>{stage.title[language]}</h3>
+              <h3>{stage.title}</h3>
               <div key={`${example.id}-${scenario.id}-${stageId}`} className={styles.artifact}>
                 <ContractStageArt stage={stageId} example={example} />
               </div>
-              <p className={styles.explanation}>{stage.message[language]}</p>
+              <p className={styles.explanation}>{stage.message}</p>
             </div>
             <div className={styles.stepControls}>
               <button
                 onClick={() => setStepIndex(stepIndex - 1)}
                 disabled={stepIndex === 0}
-                aria-label={t("Previous step", "上一步")}
+                aria-label="Previous step"
               >
                 ←
               </button>
-              <div
-                className={styles.stepTrack}
-                role="group"
-                aria-label={t("Delegation steps", "委派步骤")}
-              >
+              <div className={styles.stepTrack} role="group" aria-label="Delegation steps">
                 {scenario.steps.map((id, index) => (
                   <button
                     key={`${index}-${id}`}
-                    aria-label={stages[id].title[language]}
+                    aria-label={stages[id].title}
                     aria-current={index === stepIndex ? "step" : undefined}
                     onClick={() => setStepIndex(index)}
                   >
@@ -369,11 +317,7 @@ export function Architecture() {
                 onClick={() =>
                   setStepIndex(stepIndex === scenario.steps.length - 1 ? 0 : stepIndex + 1)
                 }
-                aria-label={
-                  stepIndex === scenario.steps.length - 1
-                    ? t("Restart", "重新查看")
-                    : t("Next step", "下一步")
-                }
+                aria-label={stepIndex === scenario.steps.length - 1 ? "Restart" : "Next step"}
               >
                 {stepIndex === scenario.steps.length - 1 ? "↺" : "→"}
               </button>
@@ -384,7 +328,7 @@ export function Architecture() {
       <SearchTrace />
       <div className="page-end">
         <Link href="/benchmark/" className="text-link">
-          {t("Explore the benchmark", "探索 Benchmark")} <Arrow />
+          Explore the benchmark <Arrow />
         </Link>
       </div>
     </main>

@@ -35,19 +35,59 @@ for (const route of ["", "architecture/", "benchmark/", "experiments/"]) {
   });
 }
 
-test("language and theme survive navigation and reload", async ({ page }) => {
+test("theme survives navigation and reload", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: "Switch to Chinese" }).click();
-  await expect(page.locator("html")).toHaveAttribute("lang", "zh");
-  await expect(page.locator("h1")).toContainText("协同起来");
-  await page.getByRole("button", { name: "切换深色" }).click();
-  await page.locator(".main-nav").getByRole("link", { name: "实验", exact: true }).click();
-  await expect(page.locator("h1")).toContainText("数据呈现");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await page.locator(".main-nav").getByRole("link", { name: "Experiments", exact: true }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("h1")).toContainText("数据呈现");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
   const results = await new AxeBuilder({ page }).withTags(["wcag2aa", "wcag21aa"]).analyze();
   expect(results.violations).toEqual([]);
+});
+
+test("all page typography stays English before and after hydration with a saved Chinese preference", async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem("voltron-language", "zh"));
+  const elements = "body, h1, h2, main p, main button, .main-nav a";
+  const typography = () =>
+    page.locator(elements).evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const style = getComputedStyle(node);
+        return [
+          node.textContent,
+          style.fontFamily,
+          style.fontWeight,
+          style.fontSize,
+          style.fontStyle,
+        ];
+      }),
+    );
+  for (const route of ["", "architecture/", "benchmark/", "experiments/"]) {
+    let release!: () => void;
+    const scripts = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/*.js", async (request) => {
+      await scripts;
+      await request.continue();
+    });
+    await page.goto(route ? `./${route}` : "./", { waitUntil: "commit" });
+    await expect(page.locator("h1")).toHaveCSS("font-family", 'Georgia, "Times New Roman", serif');
+    const before = await typography();
+    release();
+    await page.getByRole("button", { name: "Switch to dark theme" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    expect(await typography()).toEqual(before);
+    await page.unroute("**/*.js");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("button", { name: /Switch to (Chinese|English)/ })).toHaveCount(0);
+    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    expect(await typography()).toEqual(before);
+    expect(await page.locator("main").innerText()).not.toMatch(/[\u3400-\u9fff]/);
+  }
 });
 
 test("contract evidence gates continuation and completion", async ({ page }) => {
@@ -181,41 +221,26 @@ test("bottle subtasks change ownership, child responsibility and evidence", asyn
 });
 
 for (const width of [320, 390, 768]) {
-  test(`contract artwork ${width}: translated states fit and retain accessible scenes`, async ({
-    page,
-  }) => {
+  test(`contract artwork ${width}: states fit in both themes`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("./architecture/");
     const execution = page.locator("#contract-execution");
-    const states = [
-      ["Complete", "完成任务", "Close the delegation", "结束委派，交回结果"],
-      ["Ask a peer", "跨 Agent 协助", "Nest a child contract", "在主委派内创建子契约"],
-      [
-        "Recover & escalate",
-        "恢复与升级",
-        "Return the unresolved task to Brain",
-        "将未解决的任务交回 Brain",
-      ],
-    ];
-    for (const language of ["en", "zh"]) {
-      if (language === "zh") await page.getByRole("button", { name: "Switch to Chinese" }).click();
-      for (const theme of ["light", "dark"] as const) {
-        await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-        for (const [enScenario, zhScenario, enStage, zhStage] of states) {
-          await page
-            .getByRole("button", { name: language === "en" ? enScenario : zhScenario, exact: true })
-            .click();
-          await page
-            .getByRole("button", { name: language === "en" ? enStage : zhStage, exact: true })
-            .click();
-          expect(
-            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-          ).toBe(true);
-          const scene = execution.locator("[data-scene]");
-          await expect(scene).toHaveCount(1);
-          await expect(scene).toHaveAccessibleName(/Illustrated|插画/);
-          await expect(scene).toBeVisible();
-        }
+    for (const theme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+      for (const [scenario, stage] of [
+        ["Complete", "Close the delegation"],
+        ["Ask a peer", "Nest a child contract"],
+        ["Recover & escalate", "Return the unresolved task to Brain"],
+      ]) {
+        await page.getByRole("button", { name: scenario, exact: true }).click();
+        await page.getByRole("button", { name: stage, exact: true }).click();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+          true,
+        );
+        const scene = execution.locator("[data-scene]");
+        await expect(scene).toHaveCount(1);
+        await expect(scene).toHaveAccessibleName(/Illustrated/);
+        await expect(scene).toBeVisible();
       }
     }
   });
@@ -259,19 +284,14 @@ test("chart animation reveals once and honors reduced motion", async ({ page }) 
 });
 
 for (const width of [320, 390, 768]) {
-  test(`mobile ${width}: navigation and no overflow in both languages`, async ({ page }) => {
+  test(`mobile ${width}: navigation and no overflow`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     for (const route of ["", "architecture/", "benchmark/", "experiments/"]) {
       await page.goto(route ? `./${route}` : "./");
       await expect(page.locator("h1")).toBeVisible();
-      for (const language of ["en", "zh"]) {
-        if (language === "zh")
-          await page.getByRole("button", { name: "Switch to Chinese" }).click();
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-          true,
-        );
-      }
-      await page.getByRole("button", { name: "Switch to English" }).click();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
     }
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.locator(".main-nav").getByRole("link", { name: "Architecture" }).click();
@@ -307,11 +327,10 @@ test("aggregate consistency and publishable fields", () => {
 });
 
 for (const route of ["", "architecture/", "benchmark/", "experiments/"]) {
-  test(`${route || "home"}: mobile Chinese and dark accessibility`, async ({ page }) => {
+  test(`${route || "home"}: mobile dark accessibility`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto(route ? `./${route}` : "./");
-    await page.getByRole("button", { name: "Switch to Chinese" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.waitForTimeout(250);
     const result = await new AxeBuilder({ page })
@@ -349,46 +368,41 @@ test("static export contains aggregates and only the selected processed media", 
   inspect("out");
 });
 
-test("real-robot clips load on demand and reset when the task changes", async ({ page }) => {
+test("homepage features the full demo and links to each overview", async ({ page }) => {
   const videoRequests: string[] = [];
   page.on("request", (request) => {
     if (request.url().endsWith(".mp4")) videoRequests.push(request.url());
   });
   await page.goto("./");
-  const showcase = page.getByRole("region", { name: "Through the robot’s eyes." });
-  await showcase.scrollIntoViewIfNeeded();
-  await expect(showcase.locator("video")).toHaveAttribute("preload", "none");
+  await expect(page.locator("h1")).toHaveText("Embodied intelligence, composed.");
+  await page.locator("#demo").scrollIntoViewIfNeeded();
+  const video = page.locator("#demo video");
+  await expect(video).toHaveAttribute("preload", "none");
   expect(videoRequests).toEqual([]);
-  await showcase.getByRole("button", { name: "Play clip — Find the fan", exact: true }).click();
+  await video.evaluate((element: HTMLVideoElement) => {
+    element.muted = true;
+    return element.play();
+  });
   await expect
-    .poll(() => showcase.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime))
+    .poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime))
     .toBeGreaterThan(0);
-  expect(
-    await showcase.locator("video").evaluate((video: HTMLVideoElement) => video.duration),
-  ).toBeCloseTo(18, 0);
-  const previousVideo = await showcase.locator("video").elementHandle();
-  await showcase.getByRole("button", { name: "Count before acting", exact: true }).click();
-  expect(await previousVideo!.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
-  await expect(showcase).toContainText("I found one pack of tissues");
-  expect(
-    await showcase
-      .locator("video")
-      .evaluate((video: HTMLVideoElement) => video.paused && video.currentTime === 0),
-  ).toBe(true);
-  await showcase
-    .getByRole("button", { name: "Play clip — Count before acting", exact: true })
-    .click();
-  await expect
-    .poll(() => showcase.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime))
-    .toBeGreaterThan(0);
-  await showcase.getByRole("button", { name: "Change the task", exact: true }).click();
-  await expect(showcase).toContainText("The tissue-checking task was canceled");
-  await showcase.getByRole("button", { name: "Play clip — Change the task", exact: true }).click();
-  await expect
-    .poll(() => showcase.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime))
-    .toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Switch to Chinese" }).click();
-  await expect(page.locator("#field-story")).toContainText("纸巾检查任务已取消");
+  expect(await video.evaluate((element: HTMLVideoElement) => element.duration)).toBeCloseTo(
+    101.75,
+    1,
+  );
+  for (const [name, target] of [
+    ["Meet the architecture", "architecture"],
+    ["Explore the benchmark", "benchmark"],
+    ["View the results", "experiments"],
+  ]) {
+    await expect(page.getByRole("main").getByRole("link", { name })).toHaveAttribute(
+      "href",
+      new RegExp(`/${target}/$`),
+    );
+  }
+  await expect(page.locator("#demo")).toContainText("If there are two packs");
+  await expect(page.locator("main figure")).toContainText("23/25");
+  await expect(page.locator("main figure")).toContainText("11/25");
 });
 
 test("architecture search trace uses the selected real camera frames", async ({ page }) => {

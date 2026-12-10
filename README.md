@@ -18,9 +18,9 @@ npm run preview -- --host 0.0.0.0 --port 3101
 
 ## GitHub Pages
 
-项目仓库为 `OpenVoltron/homepage`。在仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**，推送到 `main` 后由 `.github/workflows/pages.yml` 构建并发布 `out/`。
+项目仓库为 `OpenVoltron/homepage`。如需使用 GitHub Pages，可在仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。启用后，推送到 `main` 将触发 `.github/workflows/pages.yml` 构建并发布 `out/`。
 
-工作流从 GitHub Pages 配置读取 `base_path`，适配 `https://owner.github.io/repository/`、用户主页仓库和自定义域名。页面路由、logo、favicon 统一处理子路径。没有服务端 API、图片优化服务或运行时数据依赖。
+工作流从 GitHub Pages 配置读取 `base_path`，用于生成页面路由、logo 和 favicon 的路径。没有服务端 API、图片优化服务或运行时数据依赖。
 
 本地验证仓库子路径：
 
@@ -37,9 +37,9 @@ NEXT_PUBLIC_BASE_PATH=/homepage npm run preview
 | 位置                               | 用途                                               |
 | ---------------------------------- | -------------------------------------------------- |
 | `src/app/`                         | 四个页面的路由、metadata、全局设计变量与响应式样式 |
-| `src/components/`                  | 页面组件、导航、主题与语言、交互图表               |
-| `src/content/architecture.ts`      | 契约交互情境、阶段转换与双语内容                   |
-| `src/content/benchmark.ts`         | T1–T5 双语任务定义                                 |
+| `src/components/`                  | 页面组件、导航、主题、交互图表                     |
+| `src/content/architecture.ts`      | 契约交互情境、阶段转换与内容                       |
+| `src/content/benchmark.ts`         | T1–T5 任务定义                                     |
 | `src/content/experiment-labels.ts` | 方法名、分支与场景标签                             |
 | `src/content/statistics.json`      | 可发布的聚合统计字段                               |
 | `assets/`                          | 用户提供的原始 logo，保持不变                      |
@@ -48,7 +48,7 @@ NEXT_PUBLIC_BASE_PATH=/homepage npm run preview
 
 架构总览按 Brain → Harness → 执行 Agent 组织，契约与逐步汇报分向展示。契约交互包含完成、证据不足、嵌套协助和恢复升级四条路径；同一契约贯穿执行和核验。架构专用样式位于 `src/components/architecture.module.css`，Memory 的状态投影与经验回流可展开查看。
 
-双语文本使用 `{ en, zh }` 内容对象或 `useText()`。主题变量集中在 `globals.css`，优先使用系统主题；手动选择保存在浏览器本地。响应式断点为 1100、800、540 px。
+站点仅提供英文内容，文本直接在组件或 `src/content/` 维护。已移除语言切换、语言存储恢复和按语言切换的字体样式。主题变量集中在 `globals.css`，优先使用系统主题；手动选择保存在浏览器本地。响应式断点为 1100、800、540 px。
 
 图表在首次滚入视口后展开，随后不重复播放。切换条件时更新柱宽及区间线；系统启用减少动态效果时关闭过渡。图表同时提供文本值、可展开表格及辅助技术标签。
 
@@ -66,7 +66,7 @@ python3 scripts/import_statistics.py --source ../voltron/paper/exp_analysis
 
 ## 实机展示素材
 
-`src/content/field-stories.ts` 维护展示文本及资源引用，`src/components/field-stories.tsx` 负责任务切换、按需播放与架构搜索序列。视频保持录制原速、不自动播放，使用 H.264 / yuv420p 和 faststart。海报与图片使用 WebP。
+`src/content/field-stories.ts` 维护展示文本及资源引用，`src/components/field-stories.tsx` 负责任务切换、按需播放与架构搜索序列。首页通过独立播放器按需展示 ASR-01 检查纸巾的完整成片，行驶与恢复阶段的倍速已标在画面中。海报与图片使用 WebP。
 
 `docs/media-sources.json` 保存素材来源、裁剪区域、剪辑时间、文字加工记录及输入输出 SHA-256，不进入静态导出。新增素材须加入此清单；测试按文件白名单及输出哈希检查 `public/media/` 的导出结果。
 
@@ -102,8 +102,8 @@ npm run build
 npm test
 ```
 
-浏览器测试还验证精选媒体白名单、静态资源哈希、视频按需加载与任务切换后停止播放。
+浏览器测试还验证精选媒体白名单、静态资源哈希、完整演示的按需播放、视频时长与首页专题链接。
 
-浏览器测试默认使用 `/usr/bin/google-chrome`，其他机器可通过 `CHROME_PATH` 指定 Chromium 路径。测试包含静态直达路由与资源、主题／语言持久化、移动端菜单与溢出、架构交互、数据筛选、动画、无障碍检查及聚合数据一致性。截图与测试产物位于忽略的 `test-results/`。
+浏览器测试默认使用 `/usr/bin/google-chrome`，其他机器可通过 `CHROME_PATH` 指定 Chromium 路径。测试包含静态直达路由与资源、主题持久化、移动端菜单与溢出、架构交互、数据筛选、动画、无障碍检查及聚合数据一致性。截图与测试产物位于忽略的 `test-results/`。
 
 参考布局：[ORtopia](https://ortopia.ai/) 与 [BIGSCity](https://bigscity.ai/)。采用中心主视觉、实验室标识、简洁导航及纸色风格；页面组件与图形独立实现。

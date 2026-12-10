@@ -1,47 +1,33 @@
 "use client";
 
 import { createContext, useContext, useSyncExternalStore } from "react";
-import type { Language } from "@/lib/site";
 
 type Theme = "light" | "dark";
-type Preferences = { language: Language; theme: Theme };
-const defaults: Preferences = { language: "en", theme: "light" };
-let snapshot: Preferences = defaults;
+let snapshot: Theme = "light";
 let initialized = false;
 const listeners = new Set<() => void>();
 
-function publish(preferences: Preferences) {
-  snapshot = preferences;
-  document.documentElement.lang = preferences.language;
-  document.documentElement.dataset.theme = preferences.theme;
+function publish(theme: Theme) {
+  snapshot = theme;
+  document.documentElement.dataset.theme = theme;
   listeners.forEach((listener) => listener());
 }
 
-function initialize() {
-  if (initialized) return;
-  initialized = true;
-  snapshot = {
-    language: document.documentElement.lang === "zh" ? "zh" : "en",
-    theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-  };
-}
-
 function subscribe(listener: () => void) {
-  initialize();
+  if (!initialized) {
+    initialized = true;
+    snapshot = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  }
   listeners.add(listener);
+  const media = matchMedia("(prefers-color-scheme: dark)");
   const sync = () => {
     try {
-      publish({
-        language: localStorage.getItem("voltron-language") === "zh" ? "zh" : "en",
-        theme:
-          (localStorage.getItem("voltron-theme") as Theme | null) ??
-          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
-      });
+      const saved = localStorage.getItem("voltron-theme");
+      publish(saved === "light" || saved === "dark" ? saved : media.matches ? "dark" : "light");
     } catch {
       /* In-memory preferences remain available when storage is disabled. */
     }
   };
-  const media = matchMedia("(prefers-color-scheme: dark)");
   window.addEventListener("storage", sync);
   media.addEventListener("change", sync);
   return () => {
@@ -51,43 +37,25 @@ function subscribe(listener: () => void) {
   };
 }
 
-const Context = createContext({
-  ...defaults,
-  setLanguage: (_language: Language) => {},
-  setTheme: (_theme: Theme) => {},
-});
+const Context = createContext({ theme: "light" as Theme, setTheme: (_theme: Theme) => {} });
 
 export function PreferencesProvider({ children }: { children: React.ReactNode }) {
-  const preferences = useSyncExternalStore(
+  const theme = useSyncExternalStore(
     subscribe,
     () => snapshot,
-    () => defaults,
+    () => "light" as Theme,
   );
-  function update(key: "language" | "theme", value: Language | Theme) {
+  function setTheme(value: Theme) {
     try {
-      localStorage.setItem(`voltron-${key}`, value);
+      localStorage.setItem("voltron-theme", value);
     } catch {
       /* Optional persistence. */
     }
-    publish({ ...snapshot, [key]: value });
+    publish(value);
   }
-  return (
-    <Context.Provider
-      value={{
-        ...preferences,
-        setLanguage: (value) => update("language", value),
-        setTheme: (value) => update("theme", value),
-      }}
-    >
-      {children}
-    </Context.Provider>
-  );
+  return <Context.Provider value={{ theme, setTheme }}>{children}</Context.Provider>;
 }
 
 export function usePreferences() {
   return useContext(Context);
-}
-export function useText() {
-  const { language } = usePreferences();
-  return (en: string, zh: string) => (language === "zh" ? zh : en);
 }

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -32,13 +33,16 @@ def main():
             continue
         source = args.source / item["source"]
         target = output / item["file"]
-        x, y, width, height = item["crop"]
-        if item["kind"] == "image":
+        if item["kind"] == "showcase":
+            shutil.copyfile(source, target)
+        elif item["kind"] == "image":
+            x, y, width, height = item["crop"]
             with Image.open(source) as original:
                 image = original.convert("RGB").crop((x, y, x + width, y + height))
                 image.thumbnail((960, 720), Image.Resampling.LANCZOS)
                 image.save(target, format="WEBP", quality=86, method=6)
         else:
+            x, y, width, height = item["crop"]
             subprocess.run([
                 "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                 "-ss", str(item["start_s"]), "-i", str(source),

@@ -14,13 +14,9 @@
   --blue-fill: #b5c4cf;
   --olive-fill: #c2c4a4;
   --ochre-fill: #e1c680;
-  --serif:
-    "Baskerville", "Baskerville Old Face", "Georgia", "Times New Roman", "Noto Serif CJK SC",
-    "Songti SC", SimSun, serif;
-  --serif-weight: 400;
-  --sans:
-    Tahoma, "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI",
-    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --serif: "Baskerville", "Baskerville Old Face", "Georgia", "Times New Roman", serif;
+  --serif-weight: 600;
+  --sans: Tahoma, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -38,13 +34,6 @@ html[data-theme="dark"] {
   --blue-fill: #4c6271;
   --olive-fill: #626847;
   --ochre-fill: #806d40;
-}
-html:lang(zh) {
-  --serif: var(--sans);
-  --serif-weight: 600;
-}
-html:lang(en) {
-  --serif-weight: 600;
 }
 * {
   box-sizing: border-box;
@@ -131,14 +120,13 @@ h1 em {
   color: var(--rust);
   font-weight: inherit;
 }
-html:lang(zh) h1 {
-  letter-spacing: 0.015em;
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
 }
-html:lang(zh) h1 em {
-  font-style: normal;
-}
-html:lang(zh) h2 {
-  letter-spacing: 0.01em;
+h1 em {
+  font-style: italic;
+  font-weight: 400;
 }
 button,
 a {
@@ -342,104 +330,6 @@ html[data-theme="dark"] .lab-dark {
 a:hover .arrow,
 button:hover .arrow {
   transform: translate(2px, -2px);
-}
-.hero {
-  min-height: calc(100svh - 108px);
-  padding: 22px 24px 70px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.hero-art {
-  position: relative;
-  width: min(660px, 74vh, 100%);
-  margin-bottom: 25px;
-}
-.hero-art img {
-  width: 100%;
-  height: auto;
-}
-.logo-dark {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-html[data-theme="dark"] .logo-light {
-  opacity: 0;
-}
-html[data-theme="dark"] .logo-dark {
-  opacity: 1;
-}
-.hero h1 {
-  font-family: var(--sans);
-  font-size: clamp(40px, 4.8vw, 68px);
-  font-weight: 600;
-  letter-spacing: 0;
-  max-width: 1000px;
-  text-wrap: balance;
-}
-.hero h1 em {
-  font-style: normal;
-  font-weight: inherit;
-}
-html:lang(zh) .hero h1 {
-  letter-spacing: 0;
-}
-.hero-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 36px;
-  margin-top: 31px;
-}
-.hero-links a {
-  display: flex;
-  gap: 28px;
-  align-items: center;
-  border-bottom: 1px solid var(--ink);
-  min-height: 44px;
-  padding-bottom: 7px;
-  font-size: 16px;
-}
-.home-statement {
-  width: min(930px, 86%);
-  padding: 88px 0 100px;
-  margin: auto;
-  text-align: center;
-}
-.home-statement p {
-  font: var(--serif-weight) 28px/1.55 var(--serif);
-  margin: 27px 0;
-  text-wrap: pretty;
-}
-.composition-mark {
-  display: flex;
-  width: 68px;
-  height: 38px;
-  margin: auto;
-  position: relative;
-}
-.composition-mark i {
-  width: 30px;
-  height: 30px;
-  position: absolute;
-  clip-path: polygon(0 0, 100% 13%, 76% 100%, 14% 88%);
-  background: var(--rust);
-  transform: rotate(20deg);
-}
-.composition-mark i:nth-child(2) {
-  left: 22px;
-  top: 5px;
-  background: var(--blue);
-  transform: rotate(-30deg);
-}
-.composition-mark i:nth-child(3) {
-  left: 41px;
-  top: 0;
-  background: var(--ochre);
-  transform: rotate(15deg);
 }
 .text-link {
   display: inline-flex;
@@ -1038,24 +928,6 @@ thead th:not(:first-child) {
     right: auto;
     width: 22px;
   }
-  .hero {
-    min-height: calc(100svh - 88px);
-    padding-top: 15px;
-    padding-bottom: 50px;
-  }
-  .hero-art {
-    width: min(600px, 67vh, 100%);
-  }
-  .hero h1 {
-    max-width: 660px;
-    font-size: 48px;
-  }
-  .home-statement {
-    padding: 70px 0;
-  }
-  .home-statement p {
-    font-size: 25px;
-  }
   .page-heading {
     padding: 42px 0;
   }
@@ -1145,47 +1017,6 @@ thead th:not(:first-child) {
   }
   .preferences button {
     width: 38px;
-  }
-  .hero {
-    min-height: calc(100svh - 80px);
-    justify-content: center;
-    padding: 28px 20px 56px;
-  }
-  .hero-art {
-    width: 100%;
-    margin-bottom: 27px;
-  }
-  .hero h1 {
-    font-size: 39px;
-    max-width: 360px;
-    line-height: 1.15;
-  }
-  .hero h1 em {
-    display: block;
-  }
-  html:lang(zh) .hero h1 {
-    font-size: 38px;
-  }
-  html:lang(zh) .hero h1 em {
-    display: block;
-  }
-  .hero-links {
-    gap: 20px;
-    margin-top: 26px;
-    width: 100%;
-  }
-  .hero-links a {
-    font-size: 13px;
-    gap: 13px;
-  }
-  .hero-links .arrow {
-    font-size: 19px;
-  }
-  .home-statement {
-    padding: 50px 0 65px;
-  }
-  .home-statement p {
-    font-size: 23px;
   }
   .site-footer {
     flex-wrap: wrap;

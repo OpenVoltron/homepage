@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AgentGlyph } from "./agent-glyph";
 import { asset, navigation } from "@/lib/site";
-import { usePreferences, useText } from "./preferences";
+import { usePreferences } from "./preferences";
 
 export function Arrow() {
   return (
@@ -18,8 +18,7 @@ export function Arrow() {
 
 export function Header() {
   const path = usePathname();
-  const t = useText();
-  const { language, theme, setLanguage, setTheme } = usePreferences();
+  const { theme, setTheme } = usePreferences();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const escape = (event: KeyboardEvent) => {
@@ -31,7 +30,7 @@ export function Header() {
   return (
     <>
       <a className="skip-link" href="#main">
-        {t("Skip to content", "跳到正文")}
+        Skip to content
       </a>
       <header className="site-header">
         <Link href="/" className="project-brand" onClick={() => setOpen(false)}>
@@ -51,7 +50,7 @@ export function Header() {
           <nav
             id="main-navigation"
             className={`main-nav ${open ? "is-open" : ""}`}
-            aria-label={t("Main navigation", "主导航")}
+            aria-label="Main navigation"
           >
             {navigation.map((item) => (
               <Link
@@ -62,26 +61,15 @@ export function Header() {
                 }
                 onClick={() => setOpen(false)}
               >
-                {item[language]}
+                {item.label}
               </Link>
             ))}
           </nav>
           <div className="preferences">
             <button
-              className="language-button"
-              onClick={() => setLanguage(language === "en" ? "zh" : "en")}
-              aria-label={t("Switch to Chinese", "Switch to English")}
-              lang={language === "en" ? "zh" : "en"}
-            >
-              {language === "en" ? "中" : "EN"}
-            </button>
-            <button
               className="theme-button"
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-              aria-label={t(
-                theme === "light" ? "Switch to dark theme" : "Switch to light theme",
-                theme === "light" ? "切换深色" : "切换浅色",
-              )}
+              aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
             >
               <span className="theme-symbol" aria-hidden="true" />
             </button>
@@ -90,7 +78,7 @@ export function Header() {
             className="menu-toggle"
             aria-expanded={open}
             aria-controls="main-navigation"
-            aria-label={t(open ? "Close menu" : "Open menu", open ? "关闭菜单" : "打开菜单")}
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen(!open)}
           >
             <span />

@@ -3,13 +3,10 @@
 import { useState } from "react";
 import statistics from "@/content/statistics.json";
 import { methods, robotConditions, searchConditions } from "@/content/experiment-labels";
-import { usePreferences, useText } from "./preferences";
 import { ResultChart } from "./result-chart";
 import { Reveal } from "./reveal";
 
 export function Experiments() {
-  const t = useText();
-  const { language } = usePreferences();
   const [branch, setBranch] = useState("overall");
   const [metric, setMetric] = useState<"score" | "joint">("score");
   const [scenario, setScenario] = useState("overall");
@@ -33,14 +30,14 @@ export function Experiments() {
     <main id="main" className="page-wrap experiments-page">
       <div className="page-heading">
         <h1>
-          {t("Collaboration", "协同，")} <em>{t("in numbers.", "以数据呈现。")}</em>
+          Collaboration <em>in numbers.</em>
         </h1>
-        <nav className="section-navigation" aria-label={t("Experiment sections", "实验章节")}>
+        <nav className="section-navigation" aria-label="Experiment sections">
           <a href="#search">
-            {t("T1 · Simulation", "T1 · 仿真")} <span>↓</span>
+            T1 · Simulation <span>↓</span>
           </a>
           <a href="#real-world">
-            {t("Real world", "真机实验")} <span>↓</span>
+            Real world <span>↓</span>
           </a>
         </nav>
       </div>
@@ -48,15 +45,15 @@ export function Experiments() {
         <div className="experiment-heading">
           <div>
             <span className="eyebrow">BEHAVIOR-1K</span>
-            <h2>{t("Search under uncertainty", "不确定目标搜索")}</h2>
+            <h2>Search under uncertainty</h2>
           </div>
           <span className="sample-count">
-            240 <small>{t("runs", "次运行")}</small>
+            240 <small>runs</small>
           </span>
         </div>
         <div className="experiment-controls">
           <label className="select-label">
-            <span id="condition-label">{t("Condition", "条件")}</span>
+            <span id="condition-label">Condition</span>
             <select
               aria-labelledby="condition-label"
               value={branch}
@@ -64,31 +61,24 @@ export function Experiments() {
             >
               {searchConditions.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item[language]}
+                  {item.label}
                   {item.id !== "overall" ? ` · ${item.id}` : ""}
                 </option>
               ))}
             </select>
           </label>
-          <div
-            className="segmented-control"
-            role="group"
-            aria-label={t("Search metric", "搜索指标")}
-          >
+          <div className="segmented-control" role="group" aria-label="Search metric">
             <button aria-pressed={metric === "score"} onClick={() => setMetric("score")}>
-              {t("Search score", "搜索得分")}
+              Search score
             </button>
             <button aria-pressed={metric === "joint"} onClick={() => setMetric("joint")}>
-              {t("Joint success", "联合成功")}
+              Joint success
             </button>
           </div>
         </div>
         <ResultChart
           rows={searchRows}
-          title={t(
-            metric === "score" ? "Mean search score" : "Joint success rate",
-            metric === "score" ? "平均搜索得分" : "联合成功率",
-          )}
+          title={metric === "score" ? "Mean search score" : "Joint success rate"}
           percentage={metric === "joint"}
         />
       </section>
@@ -96,15 +86,15 @@ export function Experiments() {
         <div className="experiment-heading">
           <div>
             <span className="eyebrow">VOLTRON ASR-01</span>
-            <h2>{t("From simulation to the real world", "从仿真走向真实世界")}</h2>
+            <h2>From simulation to the real world</h2>
           </div>
           <span className="sample-count">
-            25 <small>{t("paired trials", "组配对")}</small>
+            25 <small>paired trials</small>
           </span>
         </div>
         <div className="experiment-controls">
           <label className="select-label">
-            <span id="scenario-label">{t("Scenario", "场景")}</span>
+            <span id="scenario-label">Scenario</span>
             <select
               aria-labelledby="scenario-label"
               value={scenario}
@@ -112,7 +102,7 @@ export function Experiments() {
             >
               {robotConditions.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item[language]}
+                  {item.label}
                   {item.id !== "overall" ? ` · ${item.id}` : ""}
                 </option>
               ))}
@@ -128,25 +118,25 @@ export function Experiments() {
             high: row.high,
             successes: row.successes,
           }))}
-          title={t("Final task success rate", "最终任务成功率")}
+          title="Final task success rate"
           percentage
         />
         <details className="protocol-details">
-          <summary>{t("Unassisted joint success", "无辅助联合成功")}</summary>
+          <summary>Unassisted joint success</summary>
           <div className="unassisted-stats">
             {robotRows.map((row) => (
               <div key={row.method}>
-                <span>{methods[row.method][language]}</span>
+                <span>{methods[row.method].label}</span>
                 <strong>
                   {row.unassistedSuccesses} / {row.unassistedKnown}
                 </strong>
-                <small>{t("known outcomes", "已知结果")}</small>
+                <small>known outcomes</small>
               </div>
             ))}
           </div>
         </details>
         <div className="scenario-overview">
-          <h3>{t("Across the five scenarios", "五个场景的表现")}</h3>
+          <h3>Across the five scenarios</h3>
           <div className="legend">
             <span data-color="rust">
               <i />
@@ -164,9 +154,9 @@ export function Experiments() {
                 className={`scenario-column ${scenario === item.id ? "selected" : ""}`}
                 aria-pressed={scenario === item.id}
                 onClick={() => setScenario(item.id)}
-                aria-label={`${item[language]}: ${statistics.robot
+                aria-label={`${item.label}: ${statistics.robot
                   .filter((row) => row.scenario === item.id)
-                  .map((row) => `${methods[row.method][language]} ${row.successes}/${row.n}`)
+                  .map((row) => `${methods[row.method].label} ${row.successes}/${row.n}`)
                   .join(", ")}`}
               >
                 <div className="mini-bars" aria-hidden="true">
@@ -188,7 +178,7 @@ export function Experiments() {
                     );
                   })}
                 </div>
-                <strong>{item[language]}</strong>
+                <strong>{item.label}</strong>
                 <small>{item.id}</small>
               </button>
             ))}
@@ -196,36 +186,34 @@ export function Experiments() {
         </div>
         <div className="cost-section">
           <div className="section-line">
-            <h3>{t("Execution cost", "执行代价")}</h3>
+            <h3>Execution cost</h3>
             <label className="sr-only" htmlFor="cost-basis">
-              {t("Cost basis", "代价口径")}
+              Cost basis
             </label>
             <select
               id="cost-basis"
               value={costMode}
               onChange={(event) => setCostMode(event.target.value as typeof costMode)}
             >
-              <option value="allMean">{t("Mean · all runs", "全部运行均值")}</option>
-              <option value="successMean">{t("Mean · successful runs", "成功运行均值")}</option>
-              <option value="amortized">{t("Amortized per success", "每成功摊销成本")}</option>
+              <option value="allMean">Mean · all runs</option>
+              <option value="successMean">Mean · successful runs</option>
+              <option value="amortized">Amortized per success</option>
             </select>
           </div>
           <div className="table-scroll">
             <table>
-              <caption className="sr-only">
-                {t("Execution cost for the selected scenario", "所选场景的执行代价")}
-              </caption>
+              <caption className="sr-only">Execution cost for the selected scenario</caption>
               <thead>
                 <tr>
-                  <th scope="col">{t("Method", "方法")}</th>
-                  <th scope="col">{t("Adjusted time (min)", "调整后执行时间（分钟）")}</th>
-                  <th scope="col">{t("Brain model calls", "Brain 模型调用次数")}</th>
+                  <th scope="col">Method</th>
+                  <th scope="col">Adjusted time (min)</th>
+                  <th scope="col">Brain model calls</th>
                 </tr>
               </thead>
               <tbody>
                 {["full_voltron", "central_feedback_planner"].map((method) => (
                   <tr key={method}>
-                    <th scope="row">{methods[method][language]}</th>
+                    <th scope="row">{methods[method].label}</th>
                     {["task_execution_s", "central_call_count"].map((cost) => {
                       const value = statistics.costs.find(
                         (row) =>

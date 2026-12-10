@@ -2,32 +2,34 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { methods } from "@/content/experiment-labels";
+import statistics from "@/content/statistics.json";
 import { asset, navigation } from "@/lib/site";
-import { usePreferences, useText } from "./preferences";
+import { AgentGlyph } from "./agent-glyph";
 import { Arrow } from "./site-shell";
-import { FieldStories } from "./field-stories";
+import { TaskIllustration } from "./task-illustration";
+import styles from "./home.module.css";
+
+const robotResults = statistics.robot
+  .filter((row) => row.scenario === "overall")
+  .sort((a, b) => b.rate - a.rate);
 
 export function Home() {
-  const t = useText();
-  const { language } = usePreferences();
   return (
-    <main id="main" className="home-main">
-      <section className="hero">
-        <div className="hero-art">
+    <main id="main" className={styles.home}>
+      <section className={styles.hero}>
+        <div className={styles.art}>
           <Image
-            className="logo-light"
+            className={styles.logoLight}
             src={asset("/images/voltron-light.webp")}
             width={1200}
             height={851}
-            alt={t(
-              "OpenVoltron: a cubist composition of a robot and five lions",
-              "OpenVoltron：机器人与五只雄狮组成的立体主义画作",
-            )}
+            alt="OpenVoltron: a cubist composition of a robot and five lions"
             priority
             sizes="(max-width: 700px) 94vw, 680px"
           />
           <Image
-            className="logo-dark"
+            className={styles.logoDark}
             src={asset("/images/voltron-dark.webp")}
             width={1200}
             height={851}
@@ -38,34 +40,126 @@ export function Home() {
           />
         </div>
         <h1>
-          {t("Embodied intelligence,", "让具身能力")} <em>{t("composed.", "协同起来。")}</em>
+          Embodied intelligence, <em>composed.</em>
         </h1>
-        <nav className="hero-links" aria-label={t("Explore Voltron", "探索 Voltron")}>
+        <nav className={styles.heroLinks} aria-label="Explore Voltron">
           {navigation.slice(1).map((item) => (
             <Link href={item.href} key={item.href}>
-              {item[language]}
+              {item.label}
               <Arrow />
             </Link>
           ))}
         </nav>
       </section>
-      <section className="home-statement">
-        <span className="composition-mark" aria-hidden="true">
+
+      <section className={styles.statement}>
+        <span className={styles.compositionMark} aria-hidden="true">
           <i />
           <i />
           <i />
         </span>
         <p>
-          {t(
-            "One task, many capabilities. Voltron brings reasoning, perception, navigation and action into a shared loop — with evidence at every handoff and experience carried into the next task.",
-            "一个任务，多种能力。Voltron 将推理、感知、导航与操作连接起来，以证据支撑每一次交接，让经验参与下一次行动。",
-          )}
+          One task, many capabilities. Voltron brings reasoning, perception, navigation and action
+          into a shared loop — with evidence at every handoff and experience carried into the next
+          task.
         </p>
-        <Link href="/architecture/" className="text-link">
-          {t("Meet the architecture", "了解架构")} <Arrow />
-        </Link>
       </section>
-      <FieldStories />
+
+      <section id="demo" aria-labelledby="demo-title" className={styles.demo}>
+        <div className={styles.demoHeading}>
+          <h2 id="demo-title">Checking the tissues on Table A</h2>
+          <span>ASR-01 · Real robot · 1:42</span>
+        </div>
+        <blockquote>
+          “Check the tissues on Table A. If there are two packs, move one. If there’s only one,
+          leave it there.”
+        </blockquote>
+        <video
+          controls
+          muted
+          playsInline
+          preload="none"
+          width={1920}
+          height={1080}
+          src={asset("/media/table-a-demo.mp4")}
+          poster={asset("/media/table-a-poster.webp")}
+          aria-labelledby="demo-title"
+          aria-describedby="demo-result"
+        />
+        <p id="demo-result">
+          Navigation recovers from an interrupted approach. At the table, Vision confirms a single
+          pack. The robot leaves it in place and reports back.
+        </p>
+      </section>
+
+      <section className={styles.topic}>
+        <div>
+          <h2>Architecture</h2>
+          <p>
+            Brain assigns the goal. Specialists use live observations to carry it out, ask each
+            other for help and return evidence before the task moves on.
+          </p>
+          <Link className="text-link" href="/architecture/">
+            Meet the architecture <Arrow />
+          </Link>
+        </div>
+        <div className={styles.handoff} aria-label="A task handoff" role="group">
+          {(["brain", "harness", "navigation"] as const).map((id) => (
+            <div key={id}>
+              <AgentGlyph id={id} />
+              <span>{id === "brain" ? "Brain" : id === "harness" ? "Harness" : "Navigation"}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.topic}>
+        <div>
+          <h2>Benchmark</h2>
+          <p>
+            Can a robot keep searching for a missing object, follow a changing instruction or reuse
+            an earlier experience? Five task families put coordination to the test.
+          </p>
+          <Link className="text-link" href="/benchmark/">
+            Explore the benchmark <Arrow />
+          </Link>
+        </div>
+        <TaskIllustration selected={0} />
+      </section>
+
+      <section className={styles.topic}>
+        <div>
+          <h2>Experiments</h2>
+          <p>
+            We compare coordination strategies in simulation and on a physical robot. On ASR-01, the
+            same five office scenarios put each system through 25 trials.
+          </p>
+          <Link className="text-link" href="/experiments/">
+            View the results <Arrow />
+          </Link>
+        </div>
+        <figure className={styles.chart}>
+          <figcaption>Final task success on ASR-01</figcaption>
+          {robotResults.map((row) => (
+            <div className={styles.result} key={row.method}>
+              <div>
+                {methods[row.method].label}{" "}
+                <strong>
+                  {row.successes}/{row.n}
+                </strong>
+              </div>
+              <div className={styles.track} aria-hidden="true">
+                <i
+                  style={{
+                    width: `${row.rate * 100}%`,
+                    backgroundColor: `var(--${methods[row.method].color})`,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </figure>
+      </section>
     </main>
   );
 }
