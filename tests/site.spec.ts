@@ -100,32 +100,26 @@ test("all page typography stays English before and after hydration with a saved 
   }
 });
 
-test("contract evidence gates continuation and completion", async ({ page }) => {
+test("the contract shows the paper’s boundaries and closes on return", async ({ page }) => {
   await page.goto("./architecture/");
-  const execution = page.locator("#contract-execution");
-  const contract = execution.locator("[data-verified]");
-  await page.getByRole("button", { name: "Report the step, with evidence", exact: true }).click();
-  await expect(contract).toHaveAttribute("data-verified", "false");
-  await expect(execution.locator('[data-state="done"]')).toBeVisible();
-  await page.getByRole("button", { name: "Missing evidence", exact: true }).click();
-  await page.getByRole("button", { name: "Keep the contract open", exact: true }).click();
-  await expect(execution).toContainText("Evidence incomplete");
-  await expect(execution).toContainText("Continue ↩ Action");
-  await expect(contract).toHaveAttribute("data-verified", "false");
-  await expect(execution.locator('[data-state="incomplete"]')).toBeVisible();
-  expect((await new AxeBuilder({ page }).withTags(["wcag2aa"]).analyze()).violations).toEqual([]);
-  await expect(execution.getByText("Closed", { exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Gather the missing evidence", exact: true }).click();
-  await expect(execution.locator('[data-state="observed"]')).toBeVisible();
-  await page.getByRole("button", { name: "The evidence meets the contract", exact: true }).click();
-  await expect(execution).toContainText("Success → close K");
+  const contract = page.locator("#contract-execution [data-verified]");
+  await expect(page.getByRole("heading", { name: "Follow a contract" })).toBeVisible();
+  for (const term of [
+    "Responsibility contract",
+    "Authorized tools and skills",
+    "Delegation budgets",
+    "Termination and control-handoff conditions",
+  ]) {
+    await expect(contract.getByText(term, { exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole("group", { name: "Execution scenarios" })).toHaveCount(0);
+  await page.getByRole("button", { name: "The evidence meets the contract" }).click();
   await expect(contract).toHaveAttribute("data-verified", "true");
-  await expect(execution.locator('[data-state="done"]')).toBeVisible();
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
-  await expect(execution.getByText("Closed", { exact: true })).toBeVisible();
-  await expect(execution).toContainText("Verified outcome & evidence");
-  await page.getByRole("button", { name: "Restart", exact: true }).click();
-  await expect(execution.getByText("Closed", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Next step" }).click();
+  await expect(contract.getByText("Closed", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Restart" }).click();
+  await expect(contract).toHaveAttribute("data-verified", "false");
+  await expect(page.getByRole("button", { name: "Previous step" })).toBeDisabled();
 });
 
 test("benchmark family changes the task", async ({ page }) => {
@@ -136,122 +130,39 @@ test("benchmark family changes the task", async ({ page }) => {
   await expect(page.locator("#task-detail")).toContainText("Multi-episode sequences");
 });
 
-test("nested assistance preserves the primary contract and resumes Action", async ({ page }) => {
+test("working memory shows the state projection", async ({ page }) => {
   await page.goto("./architecture/");
-  const execution = page.locator("#contract-execution");
-  await page.getByRole("button", { name: "Ask a peer", exact: true }).click();
-  await page.getByRole("button", { name: "Nest a child contract", exact: true }).click();
-  await expect(execution).toContainText("Holds responsibility");
-  await expect(execution).toContainText("Action");
-  await expect(execution).toContainText("Inspect support after release");
-  await expect(execution.getByText("Holds responsibility").locator("..")).toContainText("Action");
-  await expect(
-    execution.getByText("Inspect support after release.", { exact: true }).locator(".."),
-  ).toContainText("Vision");
-  expect((await new AxeBuilder({ page }).withTags(["wcag2aa"]).analyze()).violations).toEqual([]);
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
-  await expect(execution).toContainText("Peer evidence returned");
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
-  await expect(execution).toContainText("Brain has not started another planning round");
-  await expect(execution.getByText("Closed", { exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Complete", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Previous step", exact: true })).toBeDisabled();
-  await expect(execution).toContainText("Bind the subtask to a contract");
-});
-
-test("contract boundaries govern recovery and escalation", async ({ page }) => {
-  await page.goto("./architecture/");
-  const execution = page.locator("#contract-execution");
-  await page.locator("summary").filter({ hasText: "Execution boundaries" }).click();
-  await expect(execution).toContainText("recovery retries and assistance calls each have a limit");
-  await page.getByRole("button", { name: "Recover & escalate", exact: true }).click();
-  await page.getByRole("button", { name: "Retry within the boundary", exact: true }).click();
-  await expect(execution.getByText("Closed", { exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
-  await expect(execution.getByText("Closed", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
-  await expect(execution).toContainText("Harness returns failure with the accumulated evidence");
   await page.locator("summary").filter({ hasText: "Memory" }).click();
   await expect(page.getByText("State projection", { exact: false })).toBeVisible();
   await expect(page.getByText("Retrieved experience", { exact: false })).toBeVisible();
 });
 
-test("bottle subtasks change ownership, child responsibility and evidence", async ({ page }) => {
-  await page.goto("./architecture/");
-  const execution = page.locator("#contract-execution");
-  const examples = [
-    {
-      label: "Identify Vision",
-      task: "identify",
-      owner: "Vision",
-      peer: "Navigation",
-      criterion: "Blue marker confirmed",
-      help: "Move to a clear viewpoint.",
-    },
-    {
-      label: "Carry Navigation",
-      task: "carry",
-      owner: "Navigation",
-      peer: "Action",
-      criterion: "Bottle remains held",
-      help: "Stabilize the held bottle.",
-    },
-    {
-      label: "Place Action",
-      task: "place",
-      owner: "Action",
-      peer: "Vision",
-      criterion: "Released & stably supported",
-      help: "Inspect support after release.",
-    },
-  ];
-  for (const example of examples) {
-    await page
-      .getByRole("group", { name: "Bottle subtasks" })
-      .getByRole("button", { name: example.label })
-      .click();
-    await expect(execution.locator("[data-verified]")).toHaveAttribute("data-verified", "false");
-    await expect(execution).toContainText(example.criterion);
-    await expect(execution.locator("[data-scene]")).toHaveAttribute("data-scene", example.task);
-    await page.getByRole("button", { name: "Ask a peer", exact: true }).click();
-    await page.getByRole("button", { name: "Nest a child contract", exact: true }).click();
-    await expect(execution.getByText("Holds responsibility").locator("..")).toContainText(
-      example.owner,
-    );
-    await expect(execution.getByText(example.help, { exact: true }).locator("..")).toContainText(
-      example.peer,
-    );
-    await page
-      .getByRole("button", { name: "The evidence meets the contract", exact: true })
-      .click();
-    await expect(execution.locator("[data-verified]")).toHaveAttribute("data-verified", "true");
-  }
-  await expect(execution).not.toContainText("fan");
-  await expect(execution.locator("img")).toHaveCount(0);
-});
-
-for (const width of [320, 390, 768]) {
-  test(`contract artwork ${width}: states fit in both themes`, async ({ page }) => {
+for (const width of [320, 390, 768, 1280]) {
+  test(`contract progress stays in place at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width, height: 844 });
     await page.goto("./architecture/");
     const execution = page.locator("#contract-execution");
-    for (const theme of ["light", "dark"] as const) {
-      await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-      for (const [scenario, stage] of [
-        ["Complete", "Close the delegation"],
-        ["Ask a peer", "Nest a child contract"],
-        ["Recover & escalate", "Return the unresolved task to Brain"],
-      ]) {
-        await page.getByRole("button", { name: scenario, exact: true }).click();
-        await page.getByRole("button", { name: stage, exact: true }).click();
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-          true,
-        );
-        const scene = execution.locator("[data-scene]");
-        await expect(scene).toHaveCount(1);
-        await expect(scene).toHaveAccessibleName(/Illustrated/);
-        await expect(scene).toBeVisible();
+    const steps = execution.getByRole("group", { name: "Delegation steps" });
+    const trackTop = () => steps.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    for (const [label, task] of [
+      ["Identify Vision", "identify"],
+      ["Carry Navigation", "carry"],
+      ["Place Action", "place"],
+    ]) {
+      await page.getByRole("button", { name: label }).click();
+      await expect(execution.locator("[data-scene]")).toHaveAttribute("data-scene", task);
+      const top = await trackTop();
+      await expect(steps.getByRole("button")).toHaveCount(5);
+      for (const step of await steps.getByRole("button").all()) {
+        await step.click();
+        await expect(step).toHaveAttribute("aria-current", "step");
+        expect(Math.abs((await trackTop()) - top)).toBeLessThan(1);
+        await expect(execution.getByRole("img", { name: /Illustrated/ }).last()).toBeVisible();
       }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
     }
   });
 }
@@ -420,9 +331,9 @@ test("homepage features the full demo and links to each overview", async ({ page
   await expect(page.locator("main figure")).toContainText("11/25");
 });
 
-test("architecture search trace uses the selected real camera frames", async ({ page }) => {
+test("viewpoint assistance returns navigation evidence to Vision", async ({ page }) => {
   await page.goto("./architecture/");
-  const trace = page.getByRole("region", { name: "A search in practice." });
+  const trace = page.getByRole("region", { name: "A second viewpoint" });
   await expect(trace.getByRole("img")).toHaveCount(3);
   await trace.scrollIntoViewIfNeeded();
   for (const img of await trace.getByRole("img").all()) {
@@ -430,5 +341,8 @@ test("architecture search trace uses the selected real camera frames", async ({ 
       .poll(() => img.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBeGreaterThan(0);
   }
-  await expect(trace).toContainText("Brain then requests the photograph");
+  await expect(trace).toContainText("Vision → Harness");
+  await expect(trace).toContainText("Harness → Navigation");
+  await expect(trace).toContainText("Navigation → Harness → Vision");
+  await expect(trace).toContainText("confirms two packs");
 });

@@ -6,7 +6,7 @@ import { SpecialistPanel } from "./specialist-panel";
 import { specialists } from "@/content/specialists";
 import {
   responsibilities,
-  scenarios,
+  completeSteps,
   stages,
   contractExamples,
   getContractStage,
@@ -15,7 +15,7 @@ import {
 } from "@/content/architecture";
 import { Arrow } from "./site-shell";
 import { AgentGlyph } from "./agent-glyph";
-import { SearchTrace } from "./field-stories";
+import { ViewpointTrace } from "./field-stories";
 import { ContractTarget, ContractStageArt } from "./contract-art";
 import styles from "./architecture.module.css";
 
@@ -31,34 +31,60 @@ function Exchange({ down, up, label }: { down: ReactNode; up: ReactNode; label: 
 function SpecialistCapabilities() {
   const [selected, setSelected] = useState<keyof typeof specialists | null>(null);
   return (
-    <div className={styles.specialists} role="group" aria-label="Specialist agents">
-      <span className={styles.specialistLabel}>Assigned specialist</span>
-      {(["vision", "navigation", "action"] as const).map((id) => (
-        <button
-          key={id}
-          type="button"
-          id={`specialist-${id}`}
-          aria-expanded={selected === id}
-          aria-controls={`capabilities-${id}`}
-          onClick={() => setSelected(selected === id ? null : id)}
-        >
-          <AgentGlyph id={id} />
-          <strong>{specialists[id].name}</strong>
-        </button>
-      ))}
-      {(["vision", "navigation", "action"] as const).map((id) => {
-        return (
-          <section
-            hidden={selected !== id}
-            id={`capabilities-${id}`}
+    <div role="group" aria-label="Specialist agents">
+      <svg
+        className={styles.sharedCalls}
+        viewBox="0 0 360 70"
+        role="img"
+        aria-label="The assigned specialist can use a tool through a skill or call the tool directly."
+      >
+        <g className={styles.skillPath}>
+          <path d="M136 17h36m-5-4 5 4-5 4 M228 17h54m-5-4 5 4-5 4" />
+        </g>
+        <g className={styles.directPath}>
+          <path d="M70 31v18q0 5 5 5h83m79 0h66q5 0 5-5V32m-4 5 4-5 4 5" />
+          <text x="198" y="58">
+            Direct call
+          </text>
+        </g>
+        <text x="70" y="22">
+          Assigned specialist
+        </text>
+        <text x="200" y="22">
+          Skill
+        </text>
+        <text x="308" y="22">
+          Tool
+        </text>
+      </svg>
+      <div className={styles.specialists}>
+        {(["vision", "navigation", "action"] as const).map((id) => (
+          <button
             key={id}
-            className={styles.capabilities}
-            aria-labelledby={`specialist-${id}`}
+            type="button"
+            id={`specialist-${id}`}
+            aria-expanded={selected === id}
+            aria-controls={`capabilities-${id}`}
+            onClick={() => setSelected(selected === id ? null : id)}
           >
-            <SpecialistPanel id={id} />
-          </section>
-        );
-      })}
+            <AgentGlyph id={id} />
+            <strong>{specialists[id].name}</strong>
+          </button>
+        ))}
+        {(["vision", "navigation", "action"] as const).map((id) => {
+          return (
+            <section
+              hidden={selected !== id}
+              id={`capabilities-${id}`}
+              key={id}
+              className={styles.capabilities}
+              aria-labelledby={`specialist-${id}`}
+            >
+              <SpecialistPanel id={id} />
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -210,12 +236,12 @@ function ArchitectureMap() {
 }
 function Contract({ stage, example }: { stage: StageId; example: ContractExample }) {
   const verified = stage === "success" || stage === "return";
-  const closed = verified || stage === "exhausted" || stage === "escalate";
+  const closed = stage === "return";
   return (
     <div className={styles.contract} data-closed={closed} data-verified={verified}>
       <div className={styles.contractHeader}>
         <i>K</i>
-        <strong>Responsibility contract</strong>
+        <small>Responsibility contract</small>
         <span>{example.owner}</span>
       </div>
       <p className={styles.goal}>{example.goal}</p>
@@ -230,37 +256,39 @@ function Contract({ stage, example }: { stage: StageId; example: ContractExample
           {example.criteria[1]}
         </span>
       </div>
-      <details className={styles.boundaries}>
-        <summary>
-          Execution boundaries <span aria-hidden="true">＋</span>
-        </summary>
-        <dl>
-          <div>
-            <dt>U</dt>
-            <dd>{example.authority}</dd>
-          </div>
-          <div>
-            <dt>B</dt>
-            <dd>Local steps, recovery retries and assistance calls each have a limit.</dd>
-          </div>
-          <div>
-            <dt>X</dt>
-            <dd>Close on verified completion, unrecoverable failure or exhausted budget.</dd>
-          </div>
-        </dl>
-      </details>
-      {closed && <div className={styles.closed}>Closed</div>}
+      <dl className={styles.boundaryList}>
+        <div>
+          <dt>
+            <i>U</i>
+            <small>Authorized tools and skills</small>
+          </dt>
+          <dd>{example.authority}</dd>
+        </div>
+        <div>
+          <dt>
+            <i>B</i>
+            <small>Delegation budgets</small>
+          </dt>
+          <dd>Limits on local steps, recovery retries and assistance calls.</dd>
+        </div>
+        <div>
+          <dt>
+            <i>X</i>
+            <small>Termination and control-handoff conditions</small>
+          </dt>
+          <dd>Return on verified success, unrecoverable failure or budget exhaustion.</dd>
+        </div>
+      </dl>
+      <div className={styles.contractState}>{closed ? "Closed" : "Open"}</div>
     </div>
   );
 }
 
 export function Architecture() {
-  const [exampleIndex, setExampleIndex] = useState(2);
+  const [exampleIndex, setExampleIndex] = useState(0);
   const example = contractExamples[exampleIndex];
-  const [scenarioIndex, setScenarioIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
-  const scenario = scenarios[scenarioIndex];
-  const stageId = scenario.steps[stepIndex];
+  const stageId = completeSteps[stepIndex];
   const stage = getContractStage(stageId, example);
   return (
     <main id="main" className="page-wrap">
@@ -272,7 +300,10 @@ export function Architecture() {
       <ArchitectureMap />
       <section id="contract" className={styles.explorer} aria-label="Follow a contract">
         <div className={styles.taskHeader}>
-          <h2>The blue bottle → the coffee table.</h2>
+          <h2>Follow a contract</h2>
+          <p className={styles.exampleTask}>
+            <span>Example task</span>The blue bottle → the coffee table.
+          </p>
           <div className={styles.taskSelector} role="group" aria-label="Bottle subtasks">
             {contractExamples.map((entry, index) => (
               <button
@@ -290,38 +321,26 @@ export function Architecture() {
             ))}
           </div>
         </div>
-        <div className={styles.explorerHeading}>
-          <span className={styles.contractLabel}>Follow a contract</span>
-          <div className={styles.scenarios} role="group" aria-label="Execution scenarios">
-            {scenarios.map((entry, index) => (
-              <button
-                key={entry.id}
-                aria-pressed={scenarioIndex === index}
-                aria-controls="contract-execution"
-                onClick={() => {
-                  setScenarioIndex(index);
-                  setStepIndex(0);
-                }}
-              >
-                {entry.label}
-              </button>
-            ))}
-          </div>
-        </div>
         <div id="contract-execution" className={styles.explorerBody}>
           <Contract stage={stageId} example={example} />
           <div className={styles.execution} data-responsibility={stage.responsibility}>
-            <div className={styles.transport}>
-              <span>{stage.from}</span>
-              <b aria-hidden="true">→</b>
-              <span>{stage.to}</span>
+            <div className={styles.storyHeader}>
+              <strong>Complete</strong>
+              <span>
+                Step {stepIndex + 1} of {completeSteps.length}
+              </span>
             </div>
-            <div className={styles.stageContent} aria-live="polite" aria-atomic="true">
-              <h3>{stage.title}</h3>
-              <div key={`${example.id}-${scenario.id}-${stageId}`} className={styles.artifact}>
-                <ContractStageArt stage={stageId} example={example} />
-              </div>
-              <p className={styles.explanation}>{stage.message}</p>
+            <div key={example.id + stageId} className={styles.artifact}>
+              <ContractStageArt stage={stageId} example={example} />
+              {stageId === "report" && (
+                <span className={styles.frameStatus}>Report · {example.result}</span>
+              )}
+              {stageId === "success" && (
+                <span className={styles.frameStatus}>✓ Evidence verified</span>
+              )}
+              {stageId === "return" && (
+                <span className={styles.frameStatus}>Outcome returned to Brain</span>
+              )}
             </div>
             <div className={styles.stepControls}>
               <button
@@ -332,7 +351,7 @@ export function Architecture() {
                 ←
               </button>
               <div className={styles.stepTrack} role="group" aria-label="Delegation steps">
-                {scenario.steps.map((id, index) => (
+                {completeSteps.map((id, index) => (
                   <button
                     key={`${index}-${id}`}
                     aria-label={stages[id].title}
@@ -345,17 +364,31 @@ export function Architecture() {
               </div>
               <button
                 onClick={() =>
-                  setStepIndex(stepIndex === scenario.steps.length - 1 ? 0 : stepIndex + 1)
+                  setStepIndex(stepIndex === completeSteps.length - 1 ? 0 : stepIndex + 1)
                 }
-                aria-label={stepIndex === scenario.steps.length - 1 ? "Restart" : "Next step"}
+                aria-label={stepIndex === completeSteps.length - 1 ? "Restart" : "Next step"}
               >
-                {stepIndex === scenario.steps.length - 1 ? "↺" : "→"}
+                {stepIndex === completeSteps.length - 1 ? "↺" : "→"}
               </button>
+            </div>
+            <div className={styles.captionStack} aria-live="polite" aria-atomic="true">
+              {completeSteps.map((id) => {
+                const entry = getContractStage(id, example);
+                return (
+                  <div key={id} aria-hidden={id !== stageId}>
+                    <div className={styles.transport}>
+                      {entry.from} <b aria-hidden="true">→</b> {entry.to}
+                    </div>
+                    <h3>{entry.title}</h3>
+                    <p>{entry.message}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
-      <SearchTrace />
+      <ViewpointTrace />
       <div className="page-end">
         <Link href="/benchmark/" className="text-link">
           Explore the benchmark <Arrow />

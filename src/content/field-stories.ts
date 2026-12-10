@@ -48,23 +48,26 @@ export const fieldStories: FieldStory[] = [
       "After the task changes, the robot turns toward the water dispenser and observes the blue water jug.",
   },
 ];
-export const searchFrames = [
+export const viewpointFrames = [
   {
-    image: "/media/fan-observe.webp",
-    actor: "Vision",
-    title: "Target not confirmed",
-    alt: "Office chairs and desks in the initial camera view; the fan is not visible",
+    image: "/media/tissues-obstructed.webp",
+    actor: "Vision → Harness",
+    title: "Request a clearer view",
+    text: "A person obscures part of Table A. Vision can see at least two packs and requests a new viewpoint to check the total.",
+    alt: "The robot sees a person blocking the left side of a white table, with a blue tissue pack visible on the right.",
   },
   {
-    image: "/media/fan-turn.webp",
-    actor: "Navigation",
-    title: "Adjust the viewpoint",
-    alt: "The camera view shifts toward the wooden wall as the robot repositions",
+    image: "/media/tissues-reposition.webp",
+    actor: "Harness → Navigation",
+    title: "Move under a child contract",
+    text: "Harness checks the request and pauses Vision’s inspection. Navigation changes the base viewpoint under a child contract and reports arrival.",
+    alt: "During repositioning the head camera looks diagonally along the tabletop, with one pack near the left edge.",
   },
   {
-    image: "/media/fan-result.webp",
-    actor: "Vision",
-    title: "Identify & photograph",
-    alt: "The delivered photo shows the white fan beside the wooden wall",
+    image: "/media/tissues-confirmed.webp",
+    actor: "Navigation → Harness → Vision",
+    title: "Resume the count",
+    text: "Harness returns the child’s evidence to Vision. Vision resumes the original inspection, confirms two packs and saves this photograph.",
+    alt: "The returned head-camera photograph shows the white tabletop and two separate blue tissue packs.",
   },
 ];

@@ -2,7 +2,7 @@
 
 import type { BottleTask, StageId } from "@/content/architecture";
 import styles from "./contract-art.module.css";
-type SceneState = "ready" | "working" | "incomplete" | "observed" | "done" | "blocked";
+type SceneState = "ready" | "working" | "done";
 // Authored scene geometry: the blue target and orange protected bottle retain
 // their roles from the simulation; these drawings are protocol illustrations.
 function Bottle({
@@ -94,7 +94,7 @@ function Room() {
     </g>
   );
 }
-function Arm({ released, blocked = false }: { released: boolean; blocked?: boolean }) {
+function Arm({ released }: { released: boolean }) {
   return (
     <g>
       <path d="M50 339 107 316 148 335 96 359Z" fill="var(--art-charcoal)" opacity=".15" />
@@ -138,12 +138,11 @@ function Arm({ released, blocked = false }: { released: boolean; blocked?: boole
           strokeWidth="6"
         />
       </g>
-      {blocked && <path d="m245 108 21 21m0-21-21 21" stroke="var(--art-rust)" strokeWidth="4" />}
     </g>
   );
 }
 function IdentifyScene({ state }: { state: SceneState }) {
-  const hidden = state === "incomplete" || state === "ready" || state === "blocked";
+  const hidden = state === "ready";
   return (
     <>
       <Room />
@@ -176,7 +175,7 @@ function IdentifyScene({ state }: { state: SceneState }) {
   );
 }
 function CarryScene({ state }: { state: SceneState }) {
-  const arrived = state === "done" || state === "observed" || state === "incomplete";
+  const arrived = state === "done";
   const x = arrived ? 340 : state === "working" ? 227 : 115;
   return (
     <>
@@ -215,16 +214,13 @@ function CarryScene({ state }: { state: SceneState }) {
         <path d="m12-145 23 14-6 29-18-9Z" fill="var(--art-blue)" />
         <circle cx="0" cy="-125" r="5" fill="var(--art-charcoal)" />
         <path d="M13-80 36-58 48-66" fill="none" stroke="var(--art-line)" strokeWidth="12" />
-        <Bottle x={52} y={-27} scale={0.48} ghost={state === "incomplete"} />
+        <Bottle x={52} y={-27} scale={0.48} />
       </g>
-      {state === "blocked" && (
-        <path d="m229 324 18-64 67 13-18 67Z" fill="var(--art-rust)" stroke="var(--art-line)" />
-      )}
     </>
   );
 }
 function PlaceScene({ state }: { state: SceneState }) {
-  const released = state === "done" || state === "observed";
+  const released = state === "done";
   return (
     <>
       <Room />
@@ -236,30 +232,17 @@ function PlaceScene({ state }: { state: SceneState }) {
         scale={0.95}
         ghost={state === "ready"}
       />
-      <Arm released={released || state === "ready"} blocked={state === "blocked"} />
+      <Arm released={released || state === "ready"} />
       {released && (
         <g fill="none" stroke="var(--art-olive)" strokeWidth="2">
           <path d="m327 258 33 10 34-11M347 285l9 9 18-21" />
         </g>
       )}
-      {state === "incomplete" && (
-        <path d="m398 207 14 14m0-14-14 14" stroke="var(--art-rust)" strokeWidth="2.5" />
-      )}
     </>
   );
 }
-function sceneState(stage: StageId): SceneState {
-  if (["success", "return", "report", "resume", "childReturn"].includes(stage)) return "done";
-  if (["missing", "continue"].includes(stage)) return "incomplete";
-  if (["fault", "exhausted", "escalate"].includes(stage)) return "blocked";
-  if (stage === "observe") return "observed";
-  if (stage === "dispatch") return "ready";
-  return "working";
-}
-
 export function BottleScene({ task, stage }: { task: BottleTask; stage: StageId }) {
-  const state =
-    task === "place" && ["request", "child"].includes(stage) ? "observed" : sceneState(stage);
+  const state = stage === "dispatch" ? "ready" : stage === "execute" ? "working" : "done";
   const description =
     task === "identify"
       ? "Illustrated bottle inspection: distinguish the blue target from the orange protected bottle."

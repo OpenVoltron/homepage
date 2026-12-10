@@ -47,7 +47,6 @@ type Skill = {
 };
 export type CapabilityMap = {
   skills: Skill[];
-  directExample: string;
   groups: { name: string; tools: Tool[] }[];
 };
 
@@ -87,7 +86,6 @@ export const capabilityMaps: Record<"vision" | "navigation" | "action", Capabili
         uses: [capture, detect, segment, geometry],
       },
     ],
-    directExample: "For a photo request, Vision calls the camera and returns the image.",
     groups: [{ name: "Camera & RGB-D perception", tools: [capture, detect, segment, geometry] }],
   },
   navigation: {
@@ -121,7 +119,6 @@ export const capabilityMaps: Record<"vision" | "navigation" | "action", Capabili
         uses: recoveryTools,
       },
     ],
-    directExample: "Navigation can preview a path directly, before the base moves.",
     groups: [
       {
         name: "Map & viewpoints",
@@ -192,7 +189,6 @@ export const capabilityMaps: Record<"vision" | "navigation" | "action", Capabili
         uses: [armMotion],
       },
     ],
-    directExample: "Action can read the current arm posture directly from the robot.",
     groups: [
       {
         name: "Posture",

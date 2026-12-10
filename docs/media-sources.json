@@ -120,14 +120,32 @@
       "result_excerpt": "The tissue-checking task was canceled. There is a water jug on top of the dispenser; it’s clearly visible in the inspection."
     }
   ],
+  "viewpoint_assistance": {
+    "run": "paper/exp_analysis/exp6_real_robot/data/20261128_t4l_n2_room0_room1_react_v1/RR1-T4L-N2-01-F",
+    "outcome": "success",
+    "protocol": "main.pdf, Methods, equation (1) and Algorithm 1",
+    "events": {
+      "request": 1949,
+      "dispatch_child": 1951,
+      "child_success": 2119,
+      "return_evidence": 2123,
+      "resume_parent": 2125,
+      "confirm_count": 2151
+    },
+    "frames": {
+      "tissues-obstructed.webp": "frames/head/0000006248.jpg",
+      "tissues-reposition.webp": "frames/head/0000006536.jpg",
+      "tissues-confirmed.webp": "attachments/attachment_6abc7613eb6745e39e882dd4d1bfa1eb.png"
+    }
+  },
   "illustrations": {
-    "purpose": "Authored cubist SVG illustrations of simulation bottle subtasks: identify, carry and place. The three selectable contracts and alternate evidence, assistance and recovery branches explain the protocol; they are not an event replay.",
+    "purpose": "Authored cubist SVG illustrations of simulation bottle subtasks: identify, carry and place. The three selectable contracts illustrate successful completion.",
     "implementation": "src/components/bottle-scene.tsx; src/components/contract-art.tsx; src/components/contract-art.module.css",
     "reference": "logs/bcb_v1/development_t2_bottle_conditional_place/full_voltron/t2b_terminal_verified_full_20261017_032540",
     "reference_files": ["final_report.json", "video_composition.json", "phase_review.png"],
     "source_status": "Development demonstration referenced for object identities, protected-object constraint and coffee-table destination. Not a formal aggregate statistic. No source frame is used as a cutout.",
     "task_semantics": "Blue-marked bottle moves to the living-room coffee table; orange-marked bottle stays in place. Placement requires release and stable support. The authored scenes simplify spatial layout; the protected-object vignette is not a measured room location.",
-    "contract_examples": "Vision owns identification and may request Navigation; Navigation owns transport and may request Action; Action owns placement and may request Vision. Each peer receives a child contract through Harness; ownership returns to the original agent."
+    "contract_examples": "Vision owns identification, Navigation owns transport and Action owns placement."
   },
   "specialist_project_marks": {
     "images/projects/grounding-dino.webp": "https://raw.githubusercontent.com/IDEA-Research/GroundingDINO/main/.asset/grounding_dino_logo.png",

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { capabilityMaps, projectMarks, type Tool } from "@/content/specialist-capabilities";
 import { specialists } from "@/content/specialists";
 import { asset } from "@/lib/site";
-import { AgentGlyph } from "./agent-glyph";
 import { SkillIllustration, ToolMark } from "./specialist-art";
 import styles from "./architecture.module.css";
 
@@ -28,39 +27,17 @@ function ToolLabel({ tool }: { tool: Tool }) {
   );
 }
 
-function jumpTo(id: string) {
-  const heading = document.getElementById(id);
-  heading?.focus({ preventScroll: true });
-  heading?.scrollIntoView({ block: "start" });
-}
-
 export function SpecialistPanel({ id }: { id: SpecialistId }) {
   const { name, examples } = specialists[id];
-  const { skills, directExample, groups } = capabilityMaps[id];
+  const { skills, groups } = capabilityMaps[id];
   const skillsId = id + "-skills";
   const toolsId = id + "-tools";
 
   return (
     <div className={styles.panelLayout}>
       <div className={styles.catalog}>
-        <div className={styles.callDiagram} role="group" aria-label={name + " agent call paths"}>
-          <div className={styles.origin}>
-            <AgentGlyph id={id} />
-            <strong>{name} agent</strong>
-          </div>
-          <div className={styles.routes}>
-            <button type="button" aria-controls={skillsId} onClick={() => jumpTo(skillsId)}>
-              <span>
-                Run a skill <span aria-hidden="true">→</span> use tools
-              </span>
-            </button>
-            <button type="button" aria-controls={toolsId} onClick={() => jumpTo(toolsId)}>
-              Call a tool directly
-            </button>
-          </div>
-        </div>
         <section aria-labelledby={skillsId}>
-          <h3 id={skillsId} tabIndex={-1} className={styles.panelHeading}>
+          <h3 id={skillsId} className={styles.panelHeading}>
             Skills
           </h3>
           <ul className={styles.skillList}>
@@ -92,10 +69,9 @@ export function SpecialistPanel({ id }: { id: SpecialistId }) {
           </ul>
         </section>
         <section aria-labelledby={toolsId}>
-          <h3 id={toolsId} tabIndex={-1} className={styles.panelHeading}>
+          <h3 id={toolsId} className={styles.panelHeading}>
             Tools
           </h3>
-          <p className={styles.directNote}>{directExample}</p>
           <dl className={styles.toolGroups}>
             {groups.map((group) => (
               <div key={group.name}>

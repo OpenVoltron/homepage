@@ -218,12 +218,33 @@
   border: 1px solid var(--rust);
   background: var(--surface);
 }
-.specialistLabel {
-  grid-column: 1 / -1;
-  margin-bottom: 6px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
+.sharedCalls {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 4px auto;
+  overflow: visible;
+  font: 600 15px var(--sans);
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.sharedCalls path {
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+.skillPath {
+  color: var(--blue);
+}
+.directPath {
+  color: var(--rust);
+}
+.directPath text {
+  fill: currentColor;
+  font-size: 13px;
+  font-weight: 400;
 }
 .specialists > button {
   display: flex;
@@ -273,81 +294,6 @@
   min-width: 0;
   display: grid;
   gap: 26px;
-}
-.callDiagram {
-  display: flex;
-  align-items: center;
-  padding: 12px clamp(10px, 2vw, 20px);
-  background: var(--paper);
-  border-block: 1px solid var(--line);
-}
-.origin {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: clamp(15px, 1.4vw, 18px);
-  line-height: 1.2;
-}
-.origin :global(.agent-glyph) {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-}
-.origin::after {
-  content: "";
-  width: 15px;
-  height: 1px;
-  background: var(--muted);
-  margin-left: 1px;
-}
-.routes {
-  display: grid;
-  justify-items: start;
-}
-.routes button {
-  display: flex;
-  position: relative;
-  align-items: center;
-  padding: 0 2px 0 26px;
-  height: 34px;
-  color: var(--blue);
-  font-weight: 600;
-  text-align: left;
-  line-height: 1.2;
-}
-.routes button:last-child {
-  color: var(--rust);
-}
-.routes button::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 18px;
-  height: 50%;
-  border-left: 1px solid var(--muted);
-}
-.routes button:first-child::before {
-  bottom: 0;
-  border-top: 1px solid currentColor;
-}
-.routes button:last-child::before {
-  top: 0;
-  border-bottom: 1px solid currentColor;
-}
-.routes button::after {
-  content: "";
-  position: absolute;
-  left: 13px;
-  width: 5px;
-  height: 5px;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(45deg);
-}
-.routes button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .panelHeading {
   font: 650 clamp(21px, 2vw, 26px)/1.2 var(--sans);
@@ -433,13 +379,8 @@
 .toolList li {
   display: flex;
 }
-.directNote {
-  margin: 7px 0 13px;
-  color: var(--muted);
-  line-height: 1.45;
-}
 .toolGroups {
-  margin: 0;
+  margin: 12px 0 0;
   border-top: 2px solid var(--rust);
 }
 .toolGroups > div {
@@ -543,22 +484,6 @@
   }
 }
 @media (max-width: 540px) {
-  .callDiagram {
-    padding-inline: 6px;
-  }
-  .origin {
-    gap: 3px;
-  }
-  .callDiagram .origin :global(.agent-glyph) {
-    width: 29px;
-    height: 29px;
-  }
-  .origin::after {
-    width: 9px;
-  }
-  .routes button {
-    font-size: 14px;
-  }
   .skillArt {
     flex-basis: 58px;
   }
@@ -653,35 +578,6 @@
   --evidence-ink: color-mix(in srgb, var(--olive) 80%, var(--ink));
   margin-top: 75px;
 }
-.explorerHeading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
-}
-.explorerHeading h2 {
-  font: var(--heading-weight) 36px var(--sans);
-}
-.scenarios {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.scenarios button {
-  padding: 9px 15px;
-  border: 1px solid var(--line);
-  font-size: 14px;
-}
-.scenarios button:hover {
-  background: var(--tint);
-}
-.scenarios button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
 .explorerBody {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -690,8 +586,7 @@
 }
 .contract {
   position: relative;
-  margin-top: 16px;
-  padding: 27px;
+  padding: 24px;
   background: var(--surface);
   border: 1px solid var(--ochre);
   box-shadow: 6px 7px 0 var(--tint);
@@ -713,11 +608,9 @@
   gap: 12px;
 }
 .contractHeader i {
-  font: italic var(--heading-weight) 38px var(--sans);
-}
-.contractHeader strong {
-  font-weight: 400;
-  font-size: 17px;
+  font:
+    italic 32px Georgia,
+    serif;
 }
 .contractHeader > span {
   margin-left: auto;
@@ -739,6 +632,7 @@
   gap: 12px;
 }
 .criteria b {
+  flex: 0 0 1em;
   font-size: 22px;
   font-weight: 400;
   color: var(--blue);
@@ -746,40 +640,43 @@
 .contract[data-verified="true"] .criteria b {
   color: var(--evidence-ink);
 }
-.boundaries {
+.boundaryList {
   border-top: 1px solid var(--line);
-}
-.boundaries summary {
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  cursor: pointer;
-  padding-top: 17px;
-}
-.boundaries dl {
-  margin-bottom: 0;
-}
-.boundaries dl > div {
-  display: grid;
-  grid-template-columns: 27px 1fr;
-  gap: 15px;
-  padding: 13px 0;
-}
-.boundaries dt {
-  font: italic var(--heading-weight) 26px var(--sans);
-  color: var(--ochre);
-}
-.boundaries dd {
   margin: 0;
 }
-.closed {
-  margin-top: 20px;
-  padding: 5px 15px;
-  border: 1px solid var(--rust);
-  width: fit-content;
-  color: var(--rust);
-  transform: rotate(-5deg);
-  font-size: 20px;
+.boundaryList > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.boundaryList dt {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.boundaryList i {
+  width: 20px;
+  flex: none;
+  color: var(--ochre);
+  font:
+    italic 22px/1.1 Georgia,
+    serif;
+}
+.contractHeader small,
+.boundaryList small {
+  color: var(--muted);
+  font: 600 13px/1.4 var(--sans);
+}
+.boundaryList dd {
+  margin: 3px 0 0 30px;
+  line-height: 1.45;
+}
+.contractState {
+  margin-top: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.contract[data-closed="true"] .contractState {
+  color: var(--evidence-ink);
 }
 .execution {
   min-width: 0;
@@ -796,29 +693,65 @@
 .execution[data-responsibility="gate"] .transport {
   color: var(--evidence-ink);
 }
-.execution[data-responsibility="recover"] .transport {
-  color: var(--rust);
-}
 .transport b {
   font-weight: 400;
   font-size: 24px;
 }
-.stageContent h3 {
-  font: var(--heading-weight) 26px/1.35 var(--sans);
-  padding-top: 24px;
-  min-height: 94px;
+.storyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 0 8px;
+  border-bottom: 2px solid var(--ink);
+}
+.storyHeader span,
+.exampleTask span {
+  font-size: 13px;
+  color: var(--muted);
 }
 .artifact {
-  min-height: 320px;
-  display: grid;
-  align-items: center;
-  animation: arrive 220ms ease-out;
+  position: relative;
+  aspect-ratio: 620 / 400;
+  margin: 10px 0;
+  background: var(--surface);
 }
-.explanation {
-  font-size: 17px;
-  line-height: 1.75;
-  margin: 20px 0;
-  min-height: 90px;
+.artifact svg {
+  width: 100%;
+  height: 100%;
+}
+.frameStatus {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+.captionStack {
+  display: grid;
+}
+.captionStack > div {
+  grid-area: 1 / 1;
+}
+.captionStack > [aria-hidden="true"] {
+  visibility: hidden;
+}
+.captionStack h3 {
+  font: var(--heading-weight) clamp(22px, 2.2vw, 29px)/1.2 var(--sans);
+  margin: 12px 0 8px;
+}
+.captionStack p {
+  line-height: 1.6;
+}
+.exampleTask {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 14px;
+  font-size: clamp(18px, 2vw, 24px);
 }
 .stepControls {
   display: flex;
@@ -862,14 +795,6 @@
   border-color: var(--rust);
   transform: rotate(0) scale(1.2);
 }
-@keyframes arrive {
-  from {
-    transform: translateY(5px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
 @media (max-width: 1000px) {
   .explorerBody {
     gap: 30px;
@@ -907,16 +832,6 @@
   .criteria {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-  }
-  .stageContent h3 {
-    min-height: 0;
-    margin-bottom: 20px;
-  }
-  .explanation {
-    min-height: 0;
-  }
-  .explorerHeading {
-    align-items: flex-start;
   }
   .specialists > button {
     flex-direction: column;
@@ -1054,27 +969,12 @@
   .explorer {
     margin-top: 45px;
   }
-  .explorerHeading h2 {
-    font-size: 30px;
-  }
-  .scenarios {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-  }
-  .scenarios button {
-    padding: 10px 8px;
-    font-size: 13px;
-  }
   .contract {
     padding: 20px;
     box-shadow: 4px 5px 0 var(--tint);
   }
   .contractHeader {
     gap: 9px;
-  }
-  .contractHeader strong {
-    font-size: 16px;
   }
   .contractHeader > span {
     margin-left: 0;
@@ -1090,12 +990,6 @@
     gap: 10px;
     font-size: 14px;
   }
-  .stageContent h3 {
-    font-size: 25px;
-  }
-  .explanation {
-    font-size: 16px;
-  }
   .stepTrack button {
     width: 22px;
     padding: 6px;
@@ -1105,11 +999,6 @@
   }
   .stepControls > button {
     width: 38px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .artifact {
-    animation: none;
   }
 }
 
@@ -1154,9 +1043,6 @@
   height: 3px;
   background: var(--blue);
 }
-.contractLabel {
-  font: var(--heading-weight) 24px var(--sans);
-}
 @media (max-width: 540px) {
   .taskHeader h2 {
     font-size: 30px;
@@ -1171,8 +1057,5 @@
   }
   .taskSelector button > span:last-child {
     font-size: 12px;
-  }
-  .contractLabel {
-    font-size: 22px;
   }
 }

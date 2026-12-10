@@ -19,7 +19,7 @@
   line-height: 1.65;
 }
 .hero {
-  min-height: calc(100svh - 108px);
+  min-height: calc(100svh - 88px);
   padding: 22px 24px 70px;
   display: flex;
   flex-direction: column;
@@ -259,7 +259,7 @@
     font-size: 25px;
   }
   .hero {
-    min-height: calc(100svh - 88px);
+    min-height: calc(100svh - 76px);
     padding-top: 15px;
     padding-bottom: 50px;
   }
@@ -281,7 +281,7 @@
     font-size: 23px;
   }
   .hero {
-    min-height: calc(100svh - 80px);
+    min-height: calc(100svh - 68px);
     justify-content: center;
     padding: 28px 20px 56px;
   }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { fieldStories, searchFrames, type FieldStory } from "@/content/field-stories";
+import { fieldStories, viewpointFrames, type FieldStory } from "@/content/field-stories";
 import { asset } from "@/lib/site";
 import styles from "./field-stories.module.css";
 function ExperimentClip({ story }: { story: FieldStory }) {
@@ -105,31 +105,30 @@ export function FieldStories() {
   );
 }
 
-export function SearchTrace() {
+export function ViewpointTrace() {
   return (
-    <section className={styles.trace} aria-labelledby="search-trace-heading">
-      <h2 id="search-trace-heading">A search in practice.</h2>
+    <section className={styles.trace} aria-labelledby="viewpoint-heading">
+      <h2 id="viewpoint-heading">A second viewpoint</h2>
+      <p className={styles.traceTask}>Count the tissue packs on Table A without moving them.</p>
       <div className={styles.frames}>
-        {searchFrames.map((frame) => (
+        {viewpointFrames.map((frame) => (
           <figure key={frame.image}>
             <Image
               src={asset(frame.image)}
               alt={frame.alt}
-              width={640}
-              height={480}
-              sizes="(max-width: 540px) 89vw, 30vw"
+              width={960}
+              height={540}
+              sizes="(max-width: 700px) 89vw, 30vw"
             />
             <figcaption>
               <span>{frame.actor}</span>
               <strong>{frame.title}</strong>
+              <p>{frame.text}</p>
             </figcaption>
           </figure>
         ))}
       </div>
-      <p className={styles.traceText}>
-        Navigation asks Vision to inspect the scene, then changes viewpoint when the fan is not
-        confirmed. A second inspection identifies it in room1; Brain then requests the photograph.
-      </p>
+      <p className={styles.traceText}>ASR-01 · Real-robot trial RR1-T4L-N2-01-F</p>
     </section>
   );
 }

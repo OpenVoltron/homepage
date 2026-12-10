@@ -39,11 +39,11 @@ html[data-theme="dark"] {
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 108px;
+  scroll-padding-top: 88px;
 }
 body {
   margin: 0;
-  padding-top: 108px;
+  padding-top: 88px;
   color: var(--ink);
   background: var(--paper);
   font: 15px/1.65 var(--sans);
@@ -157,7 +157,7 @@ a {
 }
 .site-header {
   width: min(1440px, 100%);
-  height: 108px;
+  height: 88px;
   padding: 0 5%;
   margin: auto;
   display: flex;
@@ -886,13 +886,13 @@ thead th:not(:first-child) {
 }
 @media (max-width: 800px) {
   html {
-    scroll-padding-top: 88px;
+    scroll-padding-top: 76px;
   }
   body {
-    padding-top: 88px;
+    padding-top: 76px;
   }
   .site-header {
-    height: 88px;
+    height: 76px;
     padding-inline: 5%;
   }
   .header-right {
@@ -908,7 +908,7 @@ thead th:not(:first-child) {
   .main-nav {
     display: none;
     position: absolute;
-    top: 88px;
+    top: 76px;
     left: 5%;
     right: 5%;
     padding: 20px 25px;
@@ -1010,14 +1010,14 @@ thead th:not(:first-child) {
 }
 @media (max-width: 540px) {
   html {
-    scroll-padding-top: 80px;
+    scroll-padding-top: 68px;
   }
   body {
-    padding-top: 80px;
+    padding-top: 68px;
   }
   .site-header {
     gap: 5px;
-    height: 80px;
+    height: 68px;
   }
   .header-right {
     gap: 0;

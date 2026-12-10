@@ -124,7 +124,12 @@
   border-top: 1px solid var(--line);
 }
 .trace h2 {
+  margin: 0;
   font-size: 35px;
+}
+.traceTask {
+  margin: 10px 0 24px;
+  font-size: clamp(17px, 2vw, 22px);
 }
 .frames {
   display: grid;
@@ -140,14 +145,16 @@
   content: "→";
   position: absolute;
   left: -24px;
-  top: calc(50% - 42px);
+  top: 0;
+  margin-top: 28.125%;
+  transform: translateY(-50%);
   color: var(--rust);
 }
 .frames img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
 }
 .frames figcaption {
   margin-top: 16px;
@@ -161,11 +168,15 @@
 .frames figcaption > strong {
   font: var(--heading-weight) 22px/1.4 var(--sans);
 }
+.frames figcaption p {
+  margin-top: 2px;
+  color: var(--muted);
+  line-height: 1.55;
+}
 .traceText {
-  max-width: 850px;
-  margin-top: 26px;
-  font-size: 17px;
-  line-height: 1.75;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
 }
 @media (max-width: 1000px) {
   .storyLayout {
@@ -275,26 +286,19 @@
     margin-top: 45px;
     padding-top: 30px;
   }
+}
+@media (max-width: 700px) {
   .frames {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 28px;
   }
   .frames figure + figure::before {
-    content: "↓";
-    top: -28px;
-    left: 50%;
+    content: none;
   }
   .frames figcaption {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 12px;
-    margin-top: 12px;
+    margin-top: 10px;
   }
   .frames figcaption > strong {
     font-size: 21px;
-  }
-  .traceText {
-    font-size: 16px;
   }
 }
