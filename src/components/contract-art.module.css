@@ -49,7 +49,7 @@
   border-bottom: 1px solid var(--line);
 }
 .evidence > i {
-  font: italic var(--serif-weight) 24px var(--serif);
+  font: italic var(--heading-weight) 24px var(--sans);
   white-space: nowrap;
 }
 .evidence > i > span {
@@ -95,7 +95,7 @@
 }
 .owner i,
 .childHeading i {
-  font: italic var(--serif-weight) 28px var(--serif);
+  font: italic var(--heading-weight) 28px var(--sans);
 }
 .owner strong,
 .childHeading strong {
@@ -116,7 +116,7 @@
   margin-top: 8px;
 }
 .child > p {
-  font: var(--serif-weight) 20px/1.4 var(--serif);
+  font: var(--heading-weight) 20px/1.4 var(--sans);
   margin-top: 8px;
 }
 .returnToOwner {

@@ -66,13 +66,12 @@
   text-align: center;
 }
 .statement p {
-  font: var(--serif-weight) 28px/1.55 var(--serif);
+  font:
+    400 28px/1.55 Georgia,
+    "Times New Roman",
+    serif;
   margin: 27px 0;
   text-wrap: pretty;
-}
-.statement p {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
 }
 .compositionMark {
   display: flex;
@@ -149,7 +148,7 @@
 
 .demo blockquote {
   margin: 12px 0 22px;
-  font: var(--serif-weight) clamp(18px, 1.6vw, 24px) / 1.5 var(--serif);
+  font: var(--heading-weight) clamp(18px, 1.6vw, 24px) / 1.5 var(--sans);
 }
 
 .demo video {
@@ -223,9 +222,7 @@
 }
 
 .result strong {
-  font:
-    500 28px / 1 Georgia,
-    serif;
+  font: 500 28px / 1 var(--sans);
   font-variant-numeric: tabular-nums;
 }
 

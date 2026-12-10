@@ -14,8 +14,7 @@
   --blue-fill: #b5c4cf;
   --olive-fill: #c2c4a4;
   --ochre-fill: #e1c680;
-  --serif: "Baskerville", "Baskerville Old Face", "Georgia", "Times New Roman", serif;
-  --serif-weight: 600;
+  --heading-weight: 600;
   --sans: Tahoma, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 html[data-theme="dark"] {
@@ -112,21 +111,16 @@ h3 {
 }
 h1,
 h2 {
-  font-family: var(--serif);
-  font-weight: var(--serif-weight);
+  font-family: var(--sans);
+  font-weight: var(--heading-weight);
   letter-spacing: -0.035em;
 }
 h1 em {
   color: var(--rust);
   font-weight: inherit;
 }
-h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-}
 h1 em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
 }
 button,
 a {
@@ -180,9 +174,7 @@ a {
   gap: 9px;
   min-height: 44px;
   color: var(--ink);
-  font:
-    600 clamp(20px, 2.4vw, 33px) / 1 Georgia,
-    serif;
+  font: 600 clamp(20px, 2.4vw, 33px) / 1 var(--sans);
   letter-spacing: -0.045em;
 }
 .project-mark {
@@ -311,7 +303,7 @@ html[data-theme="dark"] .lab-dark {
   color: var(--muted);
 }
 .footer-wordmark {
-  font: italic var(--serif-weight) 23px var(--serif);
+  font: italic var(--heading-weight) 23px var(--sans);
   color: var(--ink);
   display: flex;
   gap: 12px;
@@ -424,7 +416,7 @@ button:hover .arrow {
   border: 0;
 }
 .task-list button > span:first-child {
-  font: italic var(--serif-weight) 21px var(--serif);
+  font: italic var(--heading-weight) 21px var(--sans);
   color: var(--muted);
 }
 .task-list strong {
@@ -446,7 +438,7 @@ button:hover .arrow {
   margin: 0 auto 10px;
 }
 .task-detail blockquote {
-  font: var(--serif-weight) 26px/1.45 var(--serif);
+  font: var(--heading-weight) 26px/1.45 var(--sans);
   margin: 0 0 17px;
   text-wrap: pretty;
 }
@@ -472,7 +464,7 @@ button:hover .arrow {
 }
 .evaluation-icon {
   display: block;
-  font: var(--serif-weight) 40px var(--serif);
+  font: var(--heading-weight) 40px var(--sans);
   color: var(--blue);
   margin-bottom: 18px;
 }
@@ -482,7 +474,7 @@ button:hover .arrow {
 }
 .equation-operator {
   color: var(--muted);
-  font: var(--serif-weight) 30px var(--serif);
+  font: var(--heading-weight) 30px var(--sans);
 }
 .equation-result {
   color: var(--rust);
@@ -542,7 +534,7 @@ button:hover .arrow {
   font-size: 37px;
 }
 .sample-count {
-  font: var(--serif-weight) 46px var(--serif);
+  font: var(--heading-weight) 46px var(--sans);
   white-space: nowrap;
   color: var(--rust);
   text-align: right;
@@ -682,7 +674,7 @@ select {
   right: 0;
 }
 .bar-value {
-  font: var(--serif-weight) 20px var(--serif);
+  font: var(--heading-weight) 20px var(--sans);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -753,14 +745,14 @@ thead th:not(:first-child) {
   color: var(--muted);
 }
 .unassisted-stats strong {
-  font: var(--serif-weight) 27px var(--serif);
+  font: var(--heading-weight) 27px var(--sans);
 }
 .scenario-overview {
   margin-top: 55px;
 }
 .scenario-overview > h3,
 .cost-section h3 {
-  font: var(--serif-weight) 28px var(--serif);
+  font: var(--heading-weight) 28px var(--sans);
 }
 .legend {
   display: flex;

@@ -5,7 +5,7 @@
 }
 .showcase h2,
 .trace h2 {
-  font: var(--serif-weight) 42px/1.2 var(--serif);
+  font: var(--heading-weight) 42px/1.2 var(--sans);
   margin-bottom: 32px;
 }
 .storyLayout {
@@ -70,7 +70,7 @@
 }
 .instruction {
   margin: 15px 0 32px;
-  font: var(--serif-weight) 26px/1.45 var(--serif);
+  font: var(--heading-weight) 26px/1.45 var(--sans);
 }
 .replySpeaker {
   border-top: 1px solid var(--line);
@@ -159,7 +159,7 @@
   color: var(--blue);
 }
 .frames figcaption > strong {
-  font: var(--serif-weight) 22px/1.4 var(--serif);
+  font: var(--heading-weight) 22px/1.4 var(--sans);
 }
 .traceText {
   max-width: 850px;

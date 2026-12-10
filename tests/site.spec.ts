@@ -74,7 +74,17 @@ test("all page typography stays English before and after hydration with a saved 
       await request.continue();
     });
     await page.goto(route ? `./${route}` : "./", { waitUntil: "commit" });
-    await expect(page.locator("h1")).toHaveCSS("font-family", 'Georgia, "Times New Roman", serif');
+    await expect(page.locator("h1")).toHaveCSS(
+      "font-family",
+      route ? /Tahoma/ : 'Georgia, "Times New Roman", serif',
+    );
+    await expect(page.locator("h1")).toHaveCSS("font-weight", route ? "600" : "400");
+    if (!route) {
+      await expect(page.getByText("One task, many capabilities.", { exact: false })).toHaveCSS(
+        "font-family",
+        'Georgia, "Times New Roman", serif',
+      );
+    }
     const before = await typography();
     release();
     await page.getByRole("button", { name: "Switch to dark theme" }).click();
