@@ -1,0 +1,300 @@
+.showcase {
+  width: 82%;
+  max-width: 1180px;
+  margin: 0 auto 90px;
+}
+.showcase h2,
+.trace h2 {
+  font: var(--serif-weight) 42px/1.2 var(--serif);
+  margin-bottom: 32px;
+}
+.storyLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 55px;
+  align-items: center;
+}
+.clip {
+  position: relative;
+  background: #242522;
+  isolation: isolate;
+}
+.clip::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8px -8px -8px 8px;
+  background: var(--ochre-fill);
+}
+.clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+.play {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+}
+.play > span {
+  font: 27px/1 var(--sans);
+}
+.play:hover {
+  background: var(--ochre-fill);
+}
+.error {
+  position: absolute;
+  inset: 15px 15px auto;
+  padding: 12px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.conversation {
+  min-width: 0;
+}
+.speaker,
+.replySpeaker {
+  display: flex;
+  justify-content: space-between;
+  color: var(--blue);
+  font-size: 16px;
+}
+.instruction {
+  margin: 15px 0 32px;
+  font: var(--serif-weight) 26px/1.45 var(--serif);
+}
+.replySpeaker {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  color: var(--rust);
+}
+.conversation blockquote {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.storySelector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 35px;
+}
+.storySelector button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.storySelector button[aria-pressed="true"] {
+  border-top: 3px solid var(--rust);
+  padding-top: 13px;
+}
+.storySelector button img {
+  width: 90px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.storySelector button span {
+  font-size: 17px;
+}
+.storySelector button b {
+  margin-left: auto;
+  font-size: 23px;
+  font-weight: 400;
+}
+.storySelector button:hover span {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.trace {
+  margin-top: 70px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.trace h2 {
+  font-size: 35px;
+}
+.frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+.frames figure {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+.frames figure + figure::before {
+  content: "→";
+  position: absolute;
+  left: -24px;
+  top: calc(50% - 42px);
+  color: var(--rust);
+}
+.frames img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.frames figcaption {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.frames figcaption > span {
+  color: var(--blue);
+}
+.frames figcaption > strong {
+  font: var(--serif-weight) 22px/1.4 var(--serif);
+}
+.traceText {
+  max-width: 850px;
+  margin-top: 26px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+@media (max-width: 1000px) {
+  .storyLayout {
+    gap: 30px;
+  }
+  .instruction {
+    font-size: 23px;
+  }
+  .storySelector {
+    gap: 15px;
+  }
+  .storySelector button {
+    gap: 12px;
+  }
+  .storySelector button img {
+    width: 64px;
+  }
+}
+@media (max-width: 800px) {
+  .showcase {
+    width: 88%;
+  }
+  .storyLayout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .conversation {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 20px 18px;
+    align-items: baseline;
+  }
+  .speaker,
+  .replySpeaker {
+    border: 0;
+    padding: 0;
+  }
+  .speaker > span,
+  .replySpeaker > span {
+    display: none;
+  }
+  .instruction,
+  .conversation blockquote {
+    margin: 0;
+  }
+  .storySelector button {
+    flex-wrap: wrap;
+    align-content: start;
+  }
+  .storySelector button img {
+    width: 100%;
+  }
+  .storySelector button span {
+    font-size: 15px;
+  }
+  .storySelector button b {
+    display: none;
+  }
+  .frames {
+    gap: 22px;
+  }
+  .frames figure + figure::before {
+    left: -18px;
+  }
+  .frames figcaption > strong {
+    font-size: 19px;
+  }
+}
+@media (max-width: 540px) {
+  .showcase {
+    width: 89%;
+    margin-bottom: 55px;
+  }
+  .showcase h2,
+  .trace h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+  }
+  .clip::before {
+    inset: 5px -5px -5px 5px;
+  }
+  .play {
+    left: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .conversation {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .instruction {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+  .conversation blockquote {
+    font-size: 16px;
+  }
+  .storySelector {
+    gap: 12px;
+    margin-top: 25px;
+  }
+  .storySelector button span {
+    font-size: 14px;
+  }
+  .trace {
+    margin-top: 45px;
+    padding-top: 30px;
+  }
+  .frames {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .frames figure + figure::before {
+    content: "↓";
+    top: -28px;
+    left: 50%;
+  }
+  .frames figcaption {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .frames figcaption > strong {
+    font-size: 21px;
+  }
+  .traceText {
+    font-size: 16px;
+  }
+}

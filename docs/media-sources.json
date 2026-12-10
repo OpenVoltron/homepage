@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "processing": "Selected camera views, WebP stills and silent H.264 clips at recorded speed. Contract diagrams are authored SVG scene components. Original archive files are not copied to public.",
+  "assets": [
+    {
+      "file": "fan-result.webp",
+      "kind": "image",
+      "source": "paper/exp_analysis/exp6_real_robot/data/20261108_t1_r1_room0_room1_react_masked_v3/RR1-T1-R1-03-F/attachments/attachment_12d9a0d6431d4b289f2a073e149f4253.png",
+      "crop": [640, 0, 640, 480],
+      "source_sha256": "3963a132c59ca921306a964c00ec79bad08610152fa76b3cc860bb1a93f78cc3",
+      "output_sha256": "7e5396c84e814978bb735d5fb1489d6fa471c46e51c0e0a442bacb42d1df5f37",
+      "bytes": 18252
+    },
+    {
+      "file": "fan-observe.webp",
+      "kind": "image",
+      "source": "paper/exp_analysis/exp6_real_robot/data/20261108_t1_r1_room0_room1_react_masked_v3/RR1-T1-R1-03-F/frames/head/0000000585.jpg",
+      "crop": [640, 0, 640, 480],
+      "source_sha256": "32866f29455e83ba7b1a8112e43b66ba9ee7c6eebacd976fce6e3cf9ff7471ad",
+      "output_sha256": "d4030f97a5a2c231236ab79d526ed4c00382eb3b09acb6bd4841c155776c1d36",
+      "bytes": 25250
+    },
+    {
+      "file": "fan-turn.webp",
+      "kind": "image",
+      "source": "paper/exp_analysis/exp6_real_robot/data/20261108_t1_r1_room0_room1_react_masked_v3/RR1-T1-R1-03-F/frames/head/0000000757.jpg",
+      "crop": [640, 0, 640, 480],
+      "source_sha256": "4a265bd10683b2fce4c032f659a172bd81f5b04a0db6a38b360b9cefaca0b612",
+      "output_sha256": "4115da403faf4edc374335a754d309ba9c0da30b2dd441309bbd14ef470e18eb",
+      "bytes": 17716
+    },
+    {
+      "file": "tissue-result.webp",
+      "kind": "image",
+      "source": "paper/exp_analysis/exp6_real_robot/data/20261102_t2_n1_room0_room1_react_v2/RR-T2-N1-07-F/attachments/attachment_909f6c2754d7419aa6285ac93ff47512.png",
+      "crop": [320, 100, 800, 600],
+      "source_sha256": "4a6b8fc7b840f5dfe6b6003854a92df1994f0ebafcb5329306e6d8581f5253a1",
+      "output_sha256": "e537411f649c3797a184864784a7c2c5759bd1e3f4523177f3c7001ed3a3e140",
+      "bytes": 21126
+    },
+    {
+      "file": "dispenser-result.webp",
+      "kind": "image",
+      "source": "paper/exp_analysis/exp6_real_robot/data/20261105_t4u_w1_room0_room1_react_v2/RR1-T4U-W1-05-F/attachments/attachment_57f8c2d4ca0a43cb921753dd5f123a72.png",
+      "crop": [320, 0, 800, 600],
+      "source_sha256": "3d4d84cd1d7001f91d494e07efbb62367f0cfb25c638cf75f18b3c09b722f7a7",
+      "output_sha256": "fc588bef1bdd658cdb2ab137a355d42a1d6e3c7ef587430e5821af2afe599a98",
+      "bytes": 27320
+    },
+    {
+      "file": "fan-search.mp4",
+      "kind": "video",
+      "source": "paper/exp_analysis/exp6_real_robot/data/20261108_t1_r1_room0_room1_react_masked_v3/RR1-T1-R1-03-F/head.mp4",
+      "crop": [640, 0, 640, 480],
+      "start_s": 101,
+      "duration_s": 18,
+      "source_sha256": "fb0b9bdaa933bdc1191225af600e4f0a78fa24f69c81a1cba62c9e649fd29299",
+      "output_sha256": "680a9db0a49554a975daf1a53fed02490fc8382b0cc72e56677ceb796ec708fe",
+      "bytes": 413964
+    },
+    {
+      "file": "table-approach.mp4",
+      "kind": "video",
+      "source": "paper/exp_analysis/exp6_real_robot/data/20261102_t2_n1_room0_room1_react_v2/RR-T2-N1-07-F/head.mp4",
+      "crop": [320, 100, 800, 600],
+      "start_s": 82,
+      "duration_s": 24,
+      "source_sha256": "1b6294920afa47731a6f1e344cf05f9493def6b172ab7b4cd0cb974202c37351",
+      "output_sha256": "34697a21a3a3d6cd0f8c45d34dc0c502200b07fcfe34b49f884c5d5b31aaf10a",
+      "bytes": 808116
+    },
+    {
+      "file": "dispenser-approach.mp4",
+      "kind": "video",
+      "source": "paper/exp_analysis/exp6_real_robot/data/20261105_t4u_w1_room0_room1_react_v2/RR1-T4U-W1-05-F/head.mp4",
+      "crop": [320, 0, 800, 600],
+      "start_s": 280,
+      "duration_s": 24,
+      "source_sha256": "f03548de6bc06806933cfd8b55442afa78d571a8cdbb1368f77065ac1bf041e0",
+      "output_sha256": "1c0ced293c5795a17ce355922999120049bb0e3ba3d73e4b95db1cdd9feed938",
+      "bytes": 902025
+    }
+  ],
+  "stories": [
+    {
+      "id": "search",
+      "conversation": "paper/exp_analysis/exp6_real_robot/data/20261108_t1_r1_room0_room1_react_masked_v3/RR1-T1-R1-03-F/conversation.json",
+      "events": "paper/exp_analysis/exp6_real_robot/data/20261108_t1_r1_room0_room1_react_masked_v3/RR1-T1-R1-03-F/events.jsonl",
+      "text_handling": "English instruction shortened; result uses exact final-response sentence. Chinese translated.",
+      "evidence": "Navigation search_room contains two Vision assistance calls; the first does not confirm the fan, the second does. Navigation changes pose and heading between observations. Brain subsequently delegates a separate photo capture to Vision.",
+      "result_excerpt": "I confirmed the approximately 1-meter-tall white floor-standing fan in room1, beside a light wooden wall."
+    },
+    {
+      "id": "count",
+      "conversation": "paper/exp_analysis/exp6_real_robot/data/20261102_t2_n1_room0_room1_react_v2/RR-T2-N1-07-F/conversation.json",
+      "text_handling": "Instruction shortened to the observed one-pack branch; result uses exact final-response sentence. Chinese translated.",
+      "result_excerpt": "I found one pack of tissues on Table A, so I left it there and did not pick it up."
+    },
+    {
+      "id": "update",
+      "conversation": "paper/exp_analysis/exp6_real_robot/data/20261105_t4u_w1_room0_room1_react_v2/RR1-T4U-W1-05-F/conversation.json",
+      "text_handling": "Replacement instruction shortened. Result uses exact final-response sentences. Chinese translated.",
+      "result_excerpt": "The tissue-checking task was canceled. There is a water jug on top of the dispenser; it’s clearly visible in the inspection."
+    }
+  ],
+  "illustrations": {
+    "purpose": "Authored cubist SVG illustrations of simulation bottle subtasks: identify, carry and place. The three selectable contracts and alternate evidence, assistance and recovery branches explain the protocol; they are not an event replay.",
+    "implementation": "src/components/bottle-scene.tsx; src/components/contract-art.tsx; src/components/contract-art.module.css",
+    "reference": "logs/bcb_v1/development_t2_bottle_conditional_place/full_voltron/t2b_terminal_verified_full_20261017_032540",
+    "reference_files": ["final_report.json", "video_composition.json", "phase_review.png"],
+    "source_status": "Development demonstration referenced for object identities, protected-object constraint and coffee-table destination. Not a formal aggregate statistic. No source frame is used as a cutout.",
+    "task_semantics": "Blue-marked bottle moves to the living-room coffee table; orange-marked bottle stays in place. Placement requires release and stable support. The authored scenes simplify spatial layout; the protected-object vignette is not a measured room location.",
+    "contract_examples": "Vision owns identification and may request Navigation; Navigation owns transport and may request Action; Action owns placement and may request Vision. Each peer receives a child contract through Harness; ownership returns to the original agent."
+  }
+}

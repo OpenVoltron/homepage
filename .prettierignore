@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+assets
+public/images
+test-results
+playwright-report
+package-lock.json
+next-env.d.ts
+src/content/statistics.json
+docs/statistics-sources.json

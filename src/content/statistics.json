@@ -1,0 +1,668 @@
+{
+  "search": [
+    {
+      "method": "fixed_workflow",
+      "branch": "overall",
+      "n": 60,
+      "score": 0.5125,
+      "scoreLow": 0.48124999999999996,
+      "scoreHigh": 0.5416666666666666,
+      "successes": 9,
+      "successRate": 0.15,
+      "successLow": 0.08097440580167743,
+      "successHigh": 0.26114589069778543
+    },
+    {
+      "method": "central_invocation",
+      "branch": "overall",
+      "n": 60,
+      "score": 0.0026041666666666665,
+      "scoreLow": 0.0015625,
+      "scoreHigh": 0.004687500000000001,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.06017185214208983
+    },
+    {
+      "method": "react_style",
+      "branch": "overall",
+      "n": 60,
+      "score": 0.16822916666666668,
+      "scoreLow": 0.10104166666666667,
+      "scoreHigh": 0.23699218749999984,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.06017185214208983
+    },
+    {
+      "method": "full_voltron",
+      "branch": "overall",
+      "n": 60,
+      "score": 0.8489583333333334,
+      "scoreLow": 0.7833333333333334,
+      "scoreHigh": 0.9088541666666667,
+      "successes": 37,
+      "successRate": 0.6166666666666667,
+      "successLow": 0.4901759582409993,
+      "successHigh": 0.7291172762591798
+    },
+    {
+      "method": "fixed_workflow",
+      "branch": "T1-A-K",
+      "n": 10,
+      "score": 1.0,
+      "scoreLow": 1.0,
+      "scoreHigh": 1.0,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "fixed_workflow",
+      "branch": "T1-A-L",
+      "n": 10,
+      "score": 1.0,
+      "scoreLow": 1.0,
+      "scoreHigh": 1.0,
+      "successes": 9,
+      "successRate": 0.9,
+      "successLow": 0.5958499732047616,
+      "successHigh": 0.982123786904927
+    },
+    {
+      "method": "fixed_workflow",
+      "branch": "T1-A-OOD",
+      "n": 10,
+      "score": 0.575,
+      "scoreLow": 0.3875,
+      "scoreHigh": 0.75,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "fixed_workflow",
+      "branch": "T1-B-1",
+      "n": 10,
+      "score": 0.5,
+      "scoreLow": 0.5,
+      "scoreHigh": 0.5,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "fixed_workflow",
+      "branch": "T1-B-2",
+      "n": 10,
+      "score": 0.0,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "fixed_workflow",
+      "branch": "T1-B-4",
+      "n": 10,
+      "score": 0.0,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "central_invocation",
+      "branch": "T1-A-K",
+      "n": 10,
+      "score": 0.0,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "central_invocation",
+      "branch": "T1-A-L",
+      "n": 10,
+      "score": 0.0,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "central_invocation",
+      "branch": "T1-A-OOD",
+      "n": 10,
+      "score": 0.0,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "central_invocation",
+      "branch": "T1-B-1",
+      "n": 10,
+      "score": 0.0,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.0,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "central_invocation",
+      "branch": "T1-B-2",
+      "n": 10,
+      "score": 0.00625,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.01875,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "central_invocation",
+      "branch": "T1-B-4",
+      "n": 10,
+      "score": 0.009375,
+      "scoreLow": 0.009375,
+      "scoreHigh": 0.009375,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "react_style",
+      "branch": "T1-A-K",
+      "n": 10,
+      "score": 0.2,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.5,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "react_style",
+      "branch": "T1-A-L",
+      "n": 10,
+      "score": 0.5,
+      "scoreLow": 0.2,
+      "scoreHigh": 0.8,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "react_style",
+      "branch": "T1-A-OOD",
+      "n": 10,
+      "score": 0.1,
+      "scoreLow": 0.06875,
+      "scoreHigh": 0.1375,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "react_style",
+      "branch": "T1-B-1",
+      "n": 10,
+      "score": 0.1,
+      "scoreLow": 0.025,
+      "scoreHigh": 0.175,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "react_style",
+      "branch": "T1-B-2",
+      "n": 10,
+      "score": 0.09375,
+      "scoreLow": 0.01875,
+      "scoreHigh": 0.15,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "react_style",
+      "branch": "T1-B-4",
+      "n": 10,
+      "score": 0.015625,
+      "scoreLow": 0.0,
+      "scoreHigh": 0.046875,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "full_voltron",
+      "branch": "T1-A-K",
+      "n": 10,
+      "score": 1.0,
+      "scoreLow": 1.0,
+      "scoreHigh": 1.0,
+      "successes": 10,
+      "successRate": 1.0,
+      "successLow": 0.7224672001371109,
+      "successHigh": 1.0
+    },
+    {
+      "method": "full_voltron",
+      "branch": "T1-A-L",
+      "n": 10,
+      "score": 0.9,
+      "scoreLow": 0.7,
+      "scoreHigh": 1.0,
+      "successes": 9,
+      "successRate": 0.9,
+      "successLow": 0.5958499732047616,
+      "successHigh": 0.982123786904927
+    },
+    {
+      "method": "full_voltron",
+      "branch": "T1-A-OOD",
+      "n": 10,
+      "score": 0.8875,
+      "scoreLow": 0.825,
+      "scoreHigh": 0.94375,
+      "successes": 0,
+      "successRate": 0.0,
+      "successLow": 0.0,
+      "successHigh": 0.27753279986288915
+    },
+    {
+      "method": "full_voltron",
+      "branch": "T1-B-1",
+      "n": 10,
+      "score": 1.0,
+      "scoreLow": 1.0,
+      "scoreHigh": 1.0,
+      "successes": 10,
+      "successRate": 1.0,
+      "successLow": 0.7224672001371109,
+      "successHigh": 1.0
+    },
+    {
+      "method": "full_voltron",
+      "branch": "T1-B-2",
+      "n": 10,
+      "score": 0.9,
+      "scoreLow": 0.7,
+      "scoreHigh": 1.0,
+      "successes": 6,
+      "successRate": 0.6,
+      "successLow": 0.3126737697336583,
+      "successHigh": 0.8318196702937637
+    },
+    {
+      "method": "full_voltron",
+      "branch": "T1-B-4",
+      "n": 10,
+      "score": 0.40625,
+      "scoreLow": 0.203125,
+      "scoreHigh": 0.703125,
+      "successes": 2,
+      "successRate": 0.2,
+      "successLow": 0.056682151454375246,
+      "successHigh": 0.5098375284633582
+    }
+  ],
+  "robot": [
+    {
+      "scenario": "T1-R1",
+      "method": "central_feedback_planner",
+      "n": 5,
+      "successes": 2,
+      "rate": 0.4,
+      "low": 0.11762077423264783,
+      "high": 0.769275718723987,
+      "unassistedKnown": 3,
+      "unassistedSuccesses": 0
+    },
+    {
+      "scenario": "T1-R1",
+      "method": "full_voltron",
+      "n": 5,
+      "successes": 4,
+      "rate": 0.8,
+      "low": 0.37553462976252533,
+      "high": 0.9637758913675698,
+      "unassistedKnown": 3,
+      "unassistedSuccesses": 0
+    },
+    {
+      "scenario": "T2-N1",
+      "method": "central_feedback_planner",
+      "n": 5,
+      "successes": 3,
+      "rate": 0.6,
+      "low": 0.2307242812760128,
+      "high": 0.882379225767352,
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 3
+    },
+    {
+      "scenario": "T2-N1",
+      "method": "full_voltron",
+      "n": 5,
+      "successes": 5,
+      "rate": 1.0,
+      "low": 0.5655175352168251,
+      "high": 1.0,
+      "unassistedKnown": 4,
+      "unassistedSuccesses": 4
+    },
+    {
+      "scenario": "T2-N2",
+      "method": "central_feedback_planner",
+      "n": 5,
+      "successes": 0,
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.43448246478317476,
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 0
+    },
+    {
+      "scenario": "T2-N2",
+      "method": "full_voltron",
+      "n": 5,
+      "successes": 4,
+      "rate": 0.8,
+      "low": 0.37553462976252533,
+      "high": 0.9637758913675698,
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 0
+    },
+    {
+      "scenario": "T4L-N2",
+      "method": "central_feedback_planner",
+      "n": 5,
+      "successes": 4,
+      "rate": 0.8,
+      "low": 0.37553462976252533,
+      "high": 0.9637758913675698,
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 0
+    },
+    {
+      "scenario": "T4L-N2",
+      "method": "full_voltron",
+      "n": 5,
+      "successes": 5,
+      "rate": 1.0,
+      "low": 0.5655175352168251,
+      "high": 1.0,
+      "unassistedKnown": 5,
+      "unassistedSuccesses": 1
+    },
+    {
+      "scenario": "T4U-W1",
+      "method": "central_feedback_planner",
+      "n": 5,
+      "successes": 2,
+      "rate": 0.4,
+      "low": 0.11762077423264783,
+      "high": 0.769275718723987,
+      "unassistedKnown": 3,
+      "unassistedSuccesses": 0
+    },
+    {
+      "scenario": "T4U-W1",
+      "method": "full_voltron",
+      "n": 5,
+      "successes": 5,
+      "rate": 1.0,
+      "low": 0.5655175352168251,
+      "high": 1.0,
+      "unassistedKnown": 1,
+      "unassistedSuccesses": 0
+    },
+    {
+      "scenario": "overall",
+      "method": "central_feedback_planner",
+      "n": 25,
+      "successes": 11,
+      "rate": 0.44,
+      "low": 0.26665638881067344,
+      "high": 0.6293266813020123,
+      "unassistedKnown": 21,
+      "unassistedSuccesses": 3
+    },
+    {
+      "scenario": "overall",
+      "method": "full_voltron",
+      "n": 25,
+      "successes": 23,
+      "rate": 0.92,
+      "low": 0.7503389104960468,
+      "high": 0.9777795987151524,
+      "unassistedKnown": 18,
+      "unassistedSuccesses": 5
+    }
+  ],
+  "costs": [
+    {
+      "scenario": "T1-R1",
+      "method": "central_feedback_planner",
+      "metric": "task_execution_s",
+      "allMean": 1158.2488,
+      "successMean": 819.614,
+      "amortized": 2895.622
+    },
+    {
+      "scenario": "T1-R1",
+      "method": "central_feedback_planner",
+      "metric": "central_call_count",
+      "allMean": 51.0,
+      "successMean": 39.0,
+      "amortized": 127.5
+    },
+    {
+      "scenario": "T1-R1",
+      "method": "full_voltron",
+      "metric": "task_execution_s",
+      "allMean": 2019.637,
+      "successMean": 1716.63725,
+      "amortized": 2524.54625
+    },
+    {
+      "scenario": "T1-R1",
+      "method": "full_voltron",
+      "metric": "central_call_count",
+      "allMean": 13.0,
+      "successMean": 10.5,
+      "amortized": 16.25
+    },
+    {
+      "scenario": "T2-N1",
+      "method": "central_feedback_planner",
+      "metric": "task_execution_s",
+      "allMean": 142.1754,
+      "successMean": 146.32433333333333,
+      "amortized": 236.95900000000003
+    },
+    {
+      "scenario": "T2-N1",
+      "method": "central_feedback_planner",
+      "metric": "central_call_count",
+      "allMean": 7.4,
+      "successMean": 7.666666666666667,
+      "amortized": 12.333333333333334
+    },
+    {
+      "scenario": "T2-N1",
+      "method": "full_voltron",
+      "metric": "task_execution_s",
+      "allMean": 241.648,
+      "successMean": 241.648,
+      "amortized": 241.648
+    },
+    {
+      "scenario": "T2-N1",
+      "method": "full_voltron",
+      "metric": "central_call_count",
+      "allMean": 4.6,
+      "successMean": 4.6,
+      "amortized": 4.6
+    },
+    {
+      "scenario": "T2-N2",
+      "method": "central_feedback_planner",
+      "metric": "task_execution_s",
+      "allMean": 625.3742,
+      "successMean": null,
+      "amortized": null
+    },
+    {
+      "scenario": "T2-N2",
+      "method": "central_feedback_planner",
+      "metric": "central_call_count",
+      "allMean": 46.2,
+      "successMean": null,
+      "amortized": null
+    },
+    {
+      "scenario": "T2-N2",
+      "method": "full_voltron",
+      "metric": "task_execution_s",
+      "allMean": 1476.7066,
+      "successMean": 1308.22725,
+      "amortized": 1845.88325
+    },
+    {
+      "scenario": "T2-N2",
+      "method": "full_voltron",
+      "metric": "central_call_count",
+      "allMean": 23.4,
+      "successMean": 22.75,
+      "amortized": 29.25
+    },
+    {
+      "scenario": "T4L-N2",
+      "method": "central_feedback_planner",
+      "metric": "task_execution_s",
+      "allMean": 294.0596,
+      "successMean": 288.63824999999997,
+      "amortized": 367.57449999999994
+    },
+    {
+      "scenario": "T4L-N2",
+      "method": "central_feedback_planner",
+      "metric": "central_call_count",
+      "allMean": 17.0,
+      "successMean": 16.75,
+      "amortized": 21.25
+    },
+    {
+      "scenario": "T4L-N2",
+      "method": "full_voltron",
+      "metric": "task_execution_s",
+      "allMean": 420.7114,
+      "successMean": 420.7114,
+      "amortized": 420.71139999999997
+    },
+    {
+      "scenario": "T4L-N2",
+      "method": "full_voltron",
+      "metric": "central_call_count",
+      "allMean": 6.6,
+      "successMean": 6.6,
+      "amortized": 6.6
+    },
+    {
+      "scenario": "T4U-W1",
+      "method": "central_feedback_planner",
+      "metric": "task_execution_s",
+      "allMean": 391.669,
+      "successMean": 324.943,
+      "amortized": 979.1725
+    },
+    {
+      "scenario": "T4U-W1",
+      "method": "central_feedback_planner",
+      "metric": "central_call_count",
+      "allMean": 19.0,
+      "successMean": 14.5,
+      "amortized": 47.5
+    },
+    {
+      "scenario": "T4U-W1",
+      "method": "full_voltron",
+      "metric": "task_execution_s",
+      "allMean": 484.1778,
+      "successMean": 484.1778,
+      "amortized": 484.17780000000005
+    },
+    {
+      "scenario": "T4U-W1",
+      "method": "full_voltron",
+      "metric": "central_call_count",
+      "allMean": 7.0,
+      "successMean": 7.0,
+      "amortized": 7.0
+    },
+    {
+      "scenario": "overall",
+      "method": "central_feedback_planner",
+      "metric": "task_execution_s",
+      "allMean": 522.3054,
+      "successMean": 352.9672727272727,
+      "amortized": 1187.057727272727
+    },
+    {
+      "scenario": "overall",
+      "method": "central_feedback_planner",
+      "metric": "central_call_count",
+      "allMean": 28.12,
+      "successMean": 17.90909090909091,
+      "amortized": 63.90909090909091
+    },
+    {
+      "scenario": "overall",
+      "method": "full_voltron",
+      "metric": "task_execution_s",
+      "allMean": 928.57616,
+      "successMean": 775.3106086956521,
+      "amortized": 1009.3219130434779
+    },
+    {
+      "scenario": "overall",
+      "method": "full_voltron",
+      "metric": "central_call_count",
+      "allMean": 10.92,
+      "successMean": 9.73913043478261,
+      "amortized": 11.869565217391305
+    }
+  ]
+}

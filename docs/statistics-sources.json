@@ -1,0 +1,18 @@
+[
+  {
+    "table": "exp1_t1_t3_main/tables/summary_by_group.csv",
+    "sha256": "c40d649a84558fff6b10bfa21b2b0933c24092980ef1fee279b78bcdab7879b0"
+  },
+  {
+    "table": "exp1_t1_t3_main/tables/summary_by_branch.csv",
+    "sha256": "2f12a0f6ec485def01e1881d1d83abf68bcf720a88bd3d1362d75701b3c76a28"
+  },
+  {
+    "table": "exp6_real_robot/tables/summary_by_scenario.csv",
+    "sha256": "203e9e4049f5eb051cc45cc4ce5db44d0053d01ad0b456a45e0669efdf23375b"
+  },
+  {
+    "table": "exp6_real_robot/tables/execution_costs.csv",
+    "sha256": "4a574d832ca328a6fd27df4e3c7156444a88a06ab66f705f22466aa448212a6b"
+  }
+]

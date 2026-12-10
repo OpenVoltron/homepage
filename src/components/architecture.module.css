@@ -1,0 +1,776 @@
+.map {
+  border-block: 1px solid var(--line);
+  padding: 25px 0 0;
+}
+.brainRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+.brainRow > span {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.brainRow b {
+  font-size: 25px;
+  font-weight: 400;
+}
+.brain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: var(--serif-weight) 28px var(--serif);
+}
+.brainLinks,
+.contractLinks {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  padding: 18px 0;
+  color: var(--blue);
+}
+.brainLinks i,
+.contractLinks i {
+  font: italic var(--serif-weight) 25px var(--serif);
+}
+.harness {
+  position: relative;
+  border: 1px solid var(--rust);
+  background: var(--surface);
+  padding: 24px 28px 0;
+}
+.harness h2 {
+  font: var(--serif-weight) 26px var(--serif);
+}
+.markerDefinitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.escalationExit {
+  position: absolute;
+  right: 28px;
+  top: 50px;
+  color: var(--rust);
+  font-size: 14px;
+}
+.escalationWire {
+  stroke: var(--rust);
+}
+.failureLabel {
+  position: absolute;
+  left: 73.75%;
+  width: 5%;
+  text-align: center;
+  top: 80px;
+  font-size: 12px;
+  background: var(--surface);
+  color: var(--rust);
+}
+.contextExchange {
+  padding: 12px;
+  text-align: center;
+  color: var(--blue);
+}
+.controlGraph {
+  position: relative;
+  margin-top: 25px;
+  padding-top: 66px;
+}
+.desktopWires,
+.mobileWires {
+  overflow: visible;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 230px;
+  pointer-events: none;
+  color: var(--muted);
+}
+.mobileWires {
+  display: none;
+}
+.returnLoops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: 13px;
+}
+.returnLoops span {
+  position: absolute;
+  top: -10px;
+  left: 64%;
+  background: var(--surface);
+  padding-inline: 10px;
+}
+.returnLoops span + span {
+  top: 20px;
+  left: 46%;
+}
+.modules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5%;
+}
+.module {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 86px;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 17px;
+  line-height: 1.4;
+  position: relative;
+}
+.module[data-module="dispatch"] {
+  border-color: var(--ochre);
+}
+.module[data-module="coordinate"] {
+  border-color: var(--blue);
+}
+.module[data-module="gate"] {
+  border-color: var(--evidence-ink);
+}
+.module[data-module="recover"] {
+  border-color: var(--rust);
+}
+.liveState {
+  position: relative;
+  margin-top: 50px;
+  padding: 13px;
+  border-top: 1px dashed var(--blue);
+  background: color-mix(in srgb, var(--blue) 8%, var(--surface));
+  text-align: center;
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  font-size: 17px;
+}
+.contractLinks {
+  padding: 20px 0;
+  color: var(--rust);
+}
+.specialists {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 800px;
+  margin: 0 auto 28px;
+  gap: 25px;
+}
+.specialists > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.specialists strong {
+  font-weight: 500;
+  font-size: 18px;
+}
+.specialists > div > span {
+  font-size: 28px;
+  color: var(--blue);
+}
+.memory {
+  border-top: 1px dashed var(--blue);
+}
+.memory summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  padding: 12px 20px;
+}
+.memory summary::-webkit-details-marker,
+.boundaries summary::-webkit-details-marker {
+  display: none;
+}
+.memory summary :global(.agent-glyph) {
+  width: 40px;
+  height: 40px;
+}
+.memory summary strong {
+  font-size: 18px;
+  font-weight: 500;
+}
+.memory summary > span {
+  color: var(--muted);
+}
+.memory summary b {
+  margin-left: auto;
+  font-size: 22px;
+  font-weight: 400;
+}
+.memory[open] summary b {
+  transform: rotate(45deg);
+}
+.memoryFlow {
+  max-width: 680px;
+  margin: 10px auto 30px;
+  padding-inline: 20px;
+}
+.memoryFlow > div:not(.memoryExchange):not(.contextExchange) {
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+.memoryFlow p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.memoryFlow strong {
+  font-size: 20px;
+  font-weight: 400;
+}
+.memoryArrow {
+  display: block;
+  padding: 16px;
+  text-align: center;
+  color: var(--blue);
+}
+.workingMemory {
+  background: color-mix(in srgb, var(--blue) 8%, var(--surface));
+}
+.workingMemory > div {
+  border: 1px dashed var(--blue);
+  margin-top: 20px;
+  padding: 12px;
+}
+.memoryExchange {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 18px 0;
+  color: var(--blue);
+}
+.memoryStores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+.memoryStores > span {
+  padding: 7px;
+  background: var(--tint);
+  text-align: center;
+}
+.explorer {
+  --evidence-ink: color-mix(in srgb, var(--olive) 80%, var(--ink));
+  margin-top: 75px;
+}
+.explorerHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.explorerHeading h2 {
+  font: var(--serif-weight) 36px var(--serif);
+}
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.scenarios button {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.scenarios button:hover {
+  background: var(--tint);
+}
+.scenarios button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.explorerBody {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 55px;
+  align-items: start;
+}
+.contract {
+  position: relative;
+  margin-top: 16px;
+  padding: 27px;
+  background: var(--surface);
+  border: 1px solid var(--ochre);
+  box-shadow: 6px 7px 0 var(--tint);
+}
+.contract::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 28px;
+  height: 28px;
+  background: var(--ochre-fill);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.contractHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.contractHeader i {
+  font: italic var(--serif-weight) 38px var(--serif);
+}
+.contractHeader strong {
+  font-weight: 400;
+  font-size: 17px;
+}
+.contractHeader > span {
+  margin-left: auto;
+  color: var(--blue);
+}
+.goal {
+  font: var(--serif-weight) 32px/1.3 var(--serif);
+  margin: 28px 0;
+}
+.criteria {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 22px;
+  font-size: 18px;
+}
+.criteria > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.criteria b {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--blue);
+}
+.contract[data-verified="true"] .criteria b {
+  color: var(--evidence-ink);
+}
+.boundaries {
+  border-top: 1px solid var(--line);
+}
+.boundaries summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  padding-top: 17px;
+}
+.boundaries dl {
+  margin-bottom: 0;
+}
+.boundaries dl > div {
+  display: grid;
+  grid-template-columns: 27px 1fr;
+  gap: 15px;
+  padding: 13px 0;
+}
+.boundaries dt {
+  font: italic var(--serif-weight) 26px var(--serif);
+  color: var(--ochre);
+}
+.boundaries dd {
+  margin: 0;
+}
+.closed {
+  margin-top: 20px;
+  padding: 5px 15px;
+  border: 1px solid var(--rust);
+  width: fit-content;
+  color: var(--rust);
+  transform: rotate(-5deg);
+  font-size: 20px;
+}
+.execution {
+  min-width: 0;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--blue);
+  font-size: 16px;
+}
+.execution[data-responsibility="gate"] .transport {
+  color: var(--evidence-ink);
+}
+.execution[data-responsibility="recover"] .transport {
+  color: var(--rust);
+}
+.transport b {
+  font-weight: 400;
+  font-size: 24px;
+}
+.stageContent h3 {
+  font: var(--serif-weight) 26px/1.35 var(--serif);
+  padding-top: 24px;
+  min-height: 94px;
+}
+.artifact {
+  min-height: 320px;
+  display: grid;
+  align-items: center;
+  animation: arrive 220ms ease-out;
+}
+.explanation {
+  font-size: 17px;
+  line-height: 1.75;
+  margin: 20px 0;
+  min-height: 90px;
+}
+.stepControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.stepControls > button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.stepControls > button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.stepTrack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.stepTrack button {
+  width: 30px;
+  height: 44px;
+  padding: 10px;
+}
+.stepTrack button > span {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--muted);
+  transform: rotate(45deg);
+}
+.stepTrack button[aria-current="step"] > span {
+  background: var(--rust);
+  border-color: var(--rust);
+  transform: rotate(0) scale(1.2);
+}
+@keyframes arrive {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (max-width: 1000px) {
+  .explorerBody {
+    gap: 30px;
+  }
+  .contract {
+    padding: 23px;
+  }
+  .contractHeader {
+    flex-wrap: wrap;
+  }
+  .contractHeader > span {
+    margin-left: 0;
+  }
+  .module {
+    font-size: 15px;
+  }
+  .specialists > div {
+    gap: 6px;
+  }
+}
+@media (max-width: 800px) {
+  .explorerBody {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .contract {
+    margin-top: 0;
+  }
+  .contractHeader > span {
+    margin-left: auto;
+  }
+  .goal {
+    margin: 20px 0;
+  }
+  .criteria {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stageContent h3 {
+    min-height: 0;
+    margin-bottom: 20px;
+  }
+  .explanation {
+    min-height: 0;
+  }
+  .explorerHeading {
+    align-items: flex-start;
+  }
+  .specialists > div {
+    flex-direction: column;
+  }
+  .specialists > div > span {
+    display: none;
+  }
+  .brainRow {
+    gap: 22px;
+  }
+  .brainRow > span {
+    gap: 10px;
+  }
+}
+@media (max-width: 540px) {
+  .brainRow {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .brainRow > span {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+  .brainRow > span:last-child {
+    flex-direction: column-reverse;
+  }
+  .brain {
+    font-size: 24px;
+    gap: 3px;
+  }
+  .brain :global(.agent-glyph) {
+    width: 45px;
+    height: 45px;
+  }
+  .brainLinks,
+  .contractLinks {
+    gap: 25px;
+    font-size: 13px;
+    align-items: center;
+  }
+  .harness {
+    position: relative;
+    padding: 20px 13px 0;
+  }
+  .harness h2 {
+    font-size: 24px;
+  }
+  .escalationExit {
+    position: static;
+    margin-top: 12px;
+    text-align: right;
+  }
+  .failureLabel {
+    left: 41%;
+    width: 18%;
+    top: 155px;
+  }
+  .controlGraph {
+    padding-top: 0;
+    margin-top: 25px;
+  }
+  .desktopWires,
+  .returnLoops {
+    display: none;
+  }
+  .mobileWires {
+    display: block;
+    height: 300px;
+  }
+  .modules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 18%;
+  }
+  .module {
+    min-height: 90px;
+    padding: 8px;
+    font-size: 14px;
+  }
+  .module[data-module="gate"] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .module[data-module="recover"] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .liveState {
+    margin-top: 50px;
+    font-size: 15px;
+    padding: 10px 4px;
+    gap: 6px;
+  }
+  .specialists {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .specialists strong {
+    font-size: 15px;
+  }
+  .specialists :global(.agent-glyph) {
+    width: 50px;
+    height: 50px;
+  }
+  .memory summary {
+    padding-inline: 0;
+    gap: 9px;
+  }
+  .memory summary > span {
+    font-size: 13px;
+  }
+  .memoryFlow {
+    padding: 0;
+  }
+  .memoryExchange {
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 15px;
+  }
+  .memoryStores {
+    grid-template-columns: 1fr 1fr;
+  }
+  .explorer {
+    margin-top: 45px;
+  }
+  .explorerHeading h2 {
+    font-size: 30px;
+  }
+  .scenarios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .scenarios button {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  .contract {
+    padding: 20px;
+    box-shadow: 4px 5px 0 var(--tint);
+  }
+  .contractHeader {
+    gap: 9px;
+  }
+  .contractHeader strong {
+    font-size: 16px;
+  }
+  .contractHeader > span {
+    margin-left: 0;
+  }
+  .goal {
+    font-size: 28px;
+  }
+  .criteria {
+    grid-template-columns: 1fr;
+    font-size: 17px;
+  }
+  .transport {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .stageContent h3 {
+    font-size: 25px;
+  }
+  .explanation {
+    font-size: 16px;
+  }
+  .stepTrack button {
+    width: 22px;
+    padding: 6px;
+  }
+  .stepControls {
+    gap: 5px;
+  }
+  .stepControls > button {
+    width: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artifact {
+    animation: none;
+  }
+}
+
+.taskHeader {
+  margin-bottom: 28px;
+}
+.taskHeader h2 {
+  font: var(--serif-weight) 38px/1.2 var(--serif);
+  letter-spacing: -0.035em;
+}
+.taskSelector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 32px;
+  border-block: 1px solid var(--line);
+}
+.taskSelector button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 22px;
+  text-align: left;
+}
+.taskSelector button + button {
+  border-left: 1px solid var(--line);
+}
+.taskSelector button > span:first-child {
+  font: var(--serif-weight) 27px var(--serif);
+}
+.taskSelector button > span:last-child {
+  color: var(--muted);
+}
+.taskSelector button[aria-pressed="true"] {
+  background: var(--tint);
+}
+.taskSelector button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--blue);
+}
+.contractLabel {
+  font: var(--serif-weight) 24px var(--serif);
+}
+@media (max-width: 540px) {
+  .taskHeader h2 {
+    font-size: 30px;
+  }
+  .taskSelector button {
+    flex-direction: column;
+    gap: 2px;
+    padding: 13px 10px;
+  }
+  .taskSelector button > span:first-child {
+    font-size: 23px;
+  }
+  .taskSelector button > span:last-child {
+    font-size: 12px;
+  }
+  .contractLabel {
+    font-size: 22px;
+  }
+}
