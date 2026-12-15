@@ -1,0 +1,43 @@
+# Dependencies and generated output
+node_modules/
+.next/
+out/
+/next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+*.pyc
+
+# Local source material and preparation tools
+/assets/
+/docs/
+/scripts/*
+!/scripts/serve.py
+
+# Local tests and reports
+/tests/
+/playwright.config.*
+/playwright/.cache/
+__tests__/
+*.spec.[jt]s
+*.spec.[jt]sx
+*.test.[jt]s
+*.test.[jt]sx
+test-results/
+playwright-report/
+blob-report/
+coverage/
+*.log
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+/.aws/
+/.codex/
+/.agents/
+/.vercel/
+/.venv/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

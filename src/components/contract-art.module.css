@@ -1,0 +1,46 @@
+.scene,
+.target {
+  --art-line: #393b35;
+  --art-charcoal: #373b39;
+  --art-cream: #f4eddb;
+  --art-blue: #537b9e;
+  --art-orange: #bd7046;
+  --art-rust: #bc6953;
+  --art-ochre: #d9b65b;
+  --art-wood: #b29b78;
+  --art-olive: #99a18a;
+  --art-wall: #e9dfc9;
+  --art-wall-side: #d1d5cb;
+  --art-floor: #ded5c2;
+  --art-sky: #bccbd0;
+  width: 100%;
+  height: auto;
+}
+:global(html[data-theme="dark"]) .scene,
+:global(html[data-theme="dark"]) .target {
+  --art-line: #c3bbaa;
+  --art-charcoal: #292e2e;
+  --art-cream: #d4cbb5;
+  --art-blue: #7191b0;
+  --art-orange: #c78659;
+  --art-rust: #965d4c;
+  --art-ochre: #b09251;
+  --art-wood: #8b795f;
+  --art-olive: #6c7a63;
+  --art-wall: #41443b;
+  --art-wall-side: #3a4847;
+  --art-floor: #505044;
+  --art-sky: #647d87;
+}
+.target {
+  margin: 5px 0 20px;
+}
+.scene {
+  overflow: visible;
+}
+@media (max-width: 540px) {
+  .target {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+}
