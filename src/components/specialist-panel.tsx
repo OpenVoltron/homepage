@@ -135,7 +135,7 @@ export function SpecialistPanel({ id }: { id: SpecialistId }) {
                 alt={example.alt}
                 width={750}
                 height={500}
-                sizes="(max-width: 800px) 90vw, 33vw"
+                sizes="(max-width: 680px) 90vw, (max-width: 1050px) 45vw, 33vw"
               />
               <figcaption>{example.caption}</figcaption>
             </figure>

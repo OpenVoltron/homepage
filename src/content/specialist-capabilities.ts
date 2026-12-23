@@ -92,6 +92,7 @@ const anygrasp = tool("anygrasp", "AnyGrasp", "grip", "graspnet");
 const contact = tool("semantic_toggle", "OmniGibson contact primitive", "switch", "omnigibson");
 const armMotion = tool("execute_local_arm_motion", "Execute local arm motion", "arm");
 const curobo = tool("curobo", "cuRobo", "arm", "nvidia");
+const diffusion = tool("diffusion_policy", "Diffusion policy", "grip");
 
 export const capabilityMaps: Record<"vision" | "navigation" | "action", CapabilityMap> = {
   vision: {
@@ -100,7 +101,7 @@ export const capabilityMaps: Record<"vision" | "navigation" | "action", Capabili
         name: "Semantic inspection",
         art: "inspection",
         description:
-          "Answer task-specific questions about visibility, counts, object state and spatial evidence. Report what remains unseen, guide another viewpoint when needed and leave motion to Navigation.",
+          "Actively inspect counts, geometry and object state. When one view is occluded, switch cameras or ask Navigation to reposition. Harness can also trigger a separate visual check at a completion checkpoint.",
         relation: "Uses tools",
         uses: [detect, segment, geometry],
         scope: [
@@ -126,7 +127,8 @@ export const capabilityMaps: Record<"vision" | "navigation" | "action", Capabili
       {
         name: "Navigate to a goal",
         art: "route",
-        description: "Plan an approach to a room, object or viewpoint.",
+        description:
+          "Use the HOV-SG semantic scene graph and live traversability to select a reachable pose with enough clearance for the next specialist. Nav2 plans the path to that pose.",
         relation: "Runs with",
         uses: [nav2],
       },
@@ -196,9 +198,10 @@ export const capabilityMaps: Record<"vision" | "navigation" | "action", Capabili
       {
         name: "Grasp an object",
         art: "grasp",
-        description: "Propose a grasp from depth and plan a collision-checked arm motion.",
+        description:
+          "Select an authorized backend for the object and scene. The tissue transfer pairs cuRobo arm planning with a 10 Hz diffusion policy for fine motion.",
         relation: "Runs with",
-        uses: [anygrasp, curobo],
+        uses: [anygrasp, curobo, diffusion],
       },
       {
         name: "Place an object",
@@ -250,7 +253,10 @@ export const capabilityMaps: Record<"vision" | "navigation" | "action", Capabili
           tool("finish_manipulation_unavailable", "Report unavailable", "stop"),
         ],
       },
-      { name: "Skill backends & motion adapter", tools: [anygrasp, curobo, contact, armMotion] },
+      {
+        name: "Skill backends & motion adapter",
+        tools: [anygrasp, curobo, diffusion, contact, armMotion],
+      },
     ],
   },
 };

@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { BrainMesh, BrainOutline } from "./agent-glyph";
 // Authored scene geometry: the blue target and orange protected bottle retain
 // their roles from the simulation; these drawings are protocol illustrations.
-function Bottle({
+export function Bottle({
   x,
   y,
   scale = 1,
@@ -44,7 +44,7 @@ function Bottle({
     </g>
   );
 }
-function Table() {
+export function Table() {
   return (
     <g>
       <path d="m200 267 15 1-8 97-11-2Z M495 267l14-5 6 86-11 5Z" fill="var(--art-charcoal)" />
@@ -67,7 +67,7 @@ function Table() {
     </g>
   );
 }
-function Room() {
+export function Room() {
   return (
     <g>
       <path d="M22 26 361 10 361 224 22 286Z" fill="var(--art-wall)" />
@@ -95,7 +95,7 @@ function Room() {
     </g>
   );
 }
-function RobotBody() {
+export function RobotBody() {
   return (
     <g>
       <ellipse cx="0" cy="17" rx="49" ry="15" fill="var(--art-charcoal)" opacity=".13" />
@@ -126,7 +126,7 @@ function RobotBody() {
     </g>
   );
 }
-function ReachingArm({
+export function ReachingArm({
   handX = 52,
   handY = -57,
   elbowX = 36,

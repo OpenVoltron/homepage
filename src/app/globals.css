@@ -395,6 +395,34 @@ button:hover .arrow {
 .evaluation-section h2 {
   font-size: 35px;
 }
+.benchmark-scale {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: -12px 0 48px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.benchmark-scale > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 17px 20px;
+  border-right: 1px solid var(--line);
+}
+.benchmark-scale > div:first-child {
+  padding-left: 0;
+}
+.benchmark-scale > div:last-child {
+  border-right: 0;
+}
+.benchmark-scale strong {
+  color: var(--rust);
+  font: var(--heading-weight) 30px/1 var(--sans);
+}
+.benchmark-scale span {
+  color: var(--muted);
+  font-size: 13px;
+}
 .task-explorer {
   display: grid;
   grid-template-columns: 340px 1fr;
@@ -943,6 +971,22 @@ thead th:not(:first-child) {
   .task-explorer {
     grid-template-columns: 1fr;
   }
+  .benchmark-scale {
+    margin: -10px 0 36px;
+  }
+  .benchmark-scale > div {
+    justify-content: center;
+    padding: 15px 8px;
+  }
+  .benchmark-scale > div:first-child {
+    padding-left: 8px;
+  }
+  .benchmark-scale strong {
+    font-size: 27px;
+  }
+  .benchmark-scale span {
+    font-size: 12px;
+  }
   .task-list {
     display: flex;
     padding: 0;
@@ -1077,6 +1121,16 @@ thead th:not(:first-child) {
   }
   .task-list {
     gap: 2px;
+  }
+  .benchmark-scale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 28px;
+  }
+  .benchmark-scale > div:nth-child(2) {
+    border-right: 0;
+  }
+  .benchmark-scale > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
   }
   .task-list button {
     min-height: 58px;

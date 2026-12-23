@@ -55,7 +55,7 @@ export const specialists: Record<"vision" | "navigation" | "action", Specialist>
         src: "/images/specialists/search-map.webp",
         alt: "Two green candidate regions on the office occupancy map.",
         caption:
-          "During a room search, the skill uses the map tool to validate a viewpoint in a green region before requesting motion.",
+          "During search, Navigation validates a reachable viewpoint before moving. For a handoff to Action, it also checks that the pose leaves space for the arm to work.",
       },
       {
         title: "Check a turn",
@@ -73,6 +73,17 @@ export const specialists: Record<"vision" | "navigation" | "action", Specialist>
   action: {
     name: "Action",
     examples: [
+      {
+        title: "Pick up a tissue pack",
+        steps: [
+          { kind: "Backend", name: "cuRobo" },
+          { kind: "Backend", name: "10 Hz diffusion policy" },
+        ],
+        src: "/media/table-b-poster.jpg",
+        alt: "ASR-01 reaches for one of two tissue packs on Table A.",
+        caption:
+          "In the ASR-01 replay, cuRobo handles arm positioning and a learned policy generates fine arm and gripper motions from camera and joint feedback.",
+      },
       {
         title: "Grasp a bottle",
         steps: [

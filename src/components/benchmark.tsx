@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { tasks } from "@/content/benchmark";
 import { Arrow } from "./site-shell";
-import { TaskIllustration } from "./task-illustration";
+import { BenchmarkScene } from "./benchmark-scenes";
 
 export function Benchmark() {
   const [selected, setSelected] = useState(0);
@@ -16,6 +16,24 @@ export function Benchmark() {
           Put collaboration <em>to the test.</em>
         </h1>
       </div>
+      <section className="benchmark-scale" aria-label="Benchmark scale">
+        <div>
+          <strong>{tasks.length}</strong>
+          <span>task families</span>
+        </div>
+        <div>
+          <strong>7</strong>
+          <span>T1–T3 templates</span>
+        </div>
+        <div>
+          <strong>19</strong>
+          <span>T1–T3 branches</span>
+        </div>
+        <div>
+          <strong>760</strong>
+          <span>T1–T3 simulation runs</span>
+        </div>
+      </section>
       <section className="task-explorer" aria-label="Task families">
         <div className="task-list" role="group" aria-label="Choose a task family">
           {tasks.map((item, index) => (
@@ -34,7 +52,7 @@ export function Benchmark() {
           ))}
         </div>
         <div id="task-detail" className="task-detail" data-color={task.color} aria-live="polite">
-          <TaskIllustration selected={selected} />
+          <BenchmarkScene task={task.id} />
           <blockquote>{task.prompt}</blockquote>
           <p>{task.description}</p>
         </div>

@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { SpecialistPanel } from "./specialist-panel";
 import { specialists } from "@/content/specialists";
+import { memoryExamples } from "@/content/architecture-examples";
 import {
   responsibilities,
   completeSteps,
@@ -17,6 +18,7 @@ import { Arrow } from "./site-shell";
 import { AgentGlyph } from "./agent-glyph";
 import { ViewpointTrace } from "./field-stories";
 import { ContractTarget, ContractStageArt } from "./contract-art";
+import { TransportReplay } from "./architecture-replay";
 import styles from "./architecture.module.css";
 
 function Exchange({ down, up, label }: { down: ReactNode; up: ReactNode; label: string }) {
@@ -86,6 +88,30 @@ function SpecialistCapabilities() {
         })}
       </div>
     </div>
+  );
+}
+
+function MemoryStores() {
+  const [selected, setSelected] = useState(0);
+  return (
+    <>
+      <div className={styles.memoryStores} role="group" aria-label="Long-term memory examples">
+        {memoryExamples.map((entry, index) => (
+          <button
+            key={entry.name}
+            type="button"
+            aria-pressed={index === selected}
+            aria-controls="memory-example"
+            onClick={() => setSelected(index)}
+          >
+            {entry.name}
+          </button>
+        ))}
+      </div>
+      <p id="memory-example" aria-live="polite">
+        {memoryExamples[selected].example}
+      </p>
+    </>
   );
 }
 
@@ -205,13 +231,14 @@ function ArchitectureMap() {
                 />
                 <div className={styles.memoryNode}>
                   <strong>Long-term memory</strong>
-                  <div className={styles.memoryStores}>
-                    {["Semantic", "Episodic", "Procedural", "Causal"].map((name) => (
-                      <span key={name}>{name}</span>
-                    ))}
-                  </div>
                   <p>Retrieved experience informs the next task through working memory.</p>
+                  <MemoryStores />
                 </div>
+                <p className={styles.memoryNote}>
+                  In this example, Memory recalls a previous approach. If a live check finds the
+                  approach blocked, the specialist updates the plan. Memory can revise or invalidate
+                  the old entry after checking the new evidence.
+                </p>
               </div>
             </details>
           </div>
@@ -298,6 +325,7 @@ export function Architecture() {
         </h1>
       </div>
       <ArchitectureMap />
+      <TransportReplay />
       <section id="contract" className={styles.explorer} aria-label="Follow a contract">
         <div className={styles.taskHeader}>
           <h2>Follow a contract</h2>
